@@ -9,7 +9,7 @@ AICC 站点与 API（monorepo）。P1 只有 `web/`；`api/` 在 P2。
 
 | 路径 | 内容 |
 | --- | --- |
-| `web/` | 静态站（P1）：`index.html` + Caddy 镜像 |
+| `web/` | 多页静态站（P1）：首页、关于、新闻、联系、404、`assets/`、`robots.txt`、`sitemap.xml`、Caddy 镜像 |
 | `api/` | P2 的模块化单体 API |
 
 ## 构建与发布
@@ -19,6 +19,15 @@ AICC 站点与 API（monorepo）。P1 只有 `web/`；`api/` 在 P2。
 - `ops-infra` 用 Renovate 把 digest 固定到 compose。
 
 ## 本地预览
+
+不装 Docker 也能看页面：
+
+```bash
+python3 -m http.server -d web 8080
+# http://localhost:8080/
+```
+
+容器预览：
 
 ```bash
 docker build -t aicc-web ./web
