@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AICC 站点 v1 · 最终合成</title>
+<style>
+  :root{--bg:#101010;--panel:#161616;--fg:#f4f1ea;--muted:#a09a8f;--line:#2a2a2a;--accent:#FD6B05;--paper:#FAF4E8}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 system-ui,-apple-system,"Segoe UI","PingFang SC","Noto Sans SC","Microsoft YaHei",sans-serif}
+  .wrap{max-width:1440px;margin:0 auto;padding:40px 32px 80px}
+  header{border-bottom:1px solid var(--line);padding-bottom:24px;margin-bottom:36px}
+  .tag{font:600 11px/1 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.16em;text-transform:uppercase;color:var(--accent)}
+  h1{font-size:clamp(28px,3.4vw,48px);line-height:1.05;letter-spacing:-.02em;margin:14px 0 10px;font-weight:600}
+  .sub{color:var(--muted);max-width:76ch;margin:0}
+  .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+  @media(max-width:1100px){.grid{grid-template-columns:1fr}}
+  .card{border:1px solid var(--line);background:var(--panel);padding:18px;display:flex;flex-direction:column;gap:12px}
+  .card h2{margin:0;font-size:25px;line-height:1.2;font-weight:600}
+  .card p{margin:0;color:var(--muted);font-size:14px}
+  .shot{display:block;border:1px solid var(--line);background:var(--paper);line-height:0}
+  .shot img{display:block;width:100%;height:auto}
+  .links{display:flex;flex-wrap:wrap;gap:14px;font-size:13px;margin-top:auto}
+  .links a{color:var(--fg);text-decoration:none;border-bottom:1px solid var(--line);padding-bottom:1px}
+  .links a:hover{color:var(--accent);border-color:var(--accent)}
+  .section{margin-top:64px}
+  .section > h3{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);margin:0 0 18px;font-weight:500}
+  .thin{color:var(--muted);font-size:14px;max-width:78ch}
+  .final{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(320px,.95fr);gap:36px;align-items:start}
+  .final h2{font-size:clamp(22px,2.2vw,32px);line-height:1.25;margin:0 0 12px;font-weight:600}
+  .final p{color:var(--muted);font-size:14px;margin:0 0 10px}
+  @media(max-width:900px){.final{grid-template-columns:1fr}}
+  table{width:100%;border-collapse:collapse;font-size:14px;margin-top:8px}
+  th,td{text-align:left;vertical-align:top;padding:12px 14px;border-top:1px solid var(--line)}
+  th{color:var(--muted);font-weight:500;white-space:nowrap;width:12%}
+  td:first-child{color:var(--muted)}
+  .rec{border:1px solid var(--line);border-left:2px solid var(--accent);padding:18px 20px;background:var(--panel);margin-top:20px}
+  .rec strong{color:var(--accent);font-weight:600}
+  .note{color:var(--muted);font-size:12.5px;margin-top:36px;border-top:1px solid var(--line);padding-top:18px}
+  code{font:12px/1.4 ui-monospace,SFMono-Regular,Menlo,monospace;color:#d8d2c6}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="tag">AICC Site v1 · Prototype</div>
+    <h1>最终合成</h1>
+    <p class="sub">甲 + 丙 + 乙 的混合：甲的首屏与栅格、丙的节点轨道段、乙的新闻横条与山脊。下面是最终版，再往下是三个原始方向，供对照。截图用 <code>prefers-reduced-motion</code> 定格，动效在 HTML 里。</p>
+  </header>
+
+  <section class="section" style="margin-top:0">
+    <h3>最终合成 · 甲 + 丙 + 乙</h3>
+    <div class="final">
+      <a class="shot" href="final.html" aria-label="打开最终合成原型"><img src="shots/final-hero.png" alt="最终合成首屏"></a>
+      <div>
+        <h2>瑞士宋体的秩序，加上丙的节点轨道、乙的新闻条与山脊</h2>
+        <p>纸色 <code>#FBFAF6</code>；藏蓝做结构、橙只做结构标记。四个节点落在轨道上，对应四条「我们做什么」；新闻是一条全宽横条；署名带前用山脊过渡。</p>
+        <p>这是待确认的 v1 视觉方向。确认后进 spec + <code>DESIGN.md</code> + 票。</p>
+        <div class="links"><a href="final.html">打开最终原型</a><a href="shots/final-1440.png">1440</a><a href="shots/final-768.png">768</a><a href="shots/final-390.png">390</a></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <h3>三个方向（参考）</h3>
+    <div class="grid">
+      <figure class="card" style="margin:0">
+        <div class="tag">甲</div>
+        <h2>瑞士宋体</h2>
+        <p>12 栏 + 宋体大字 + 一条轨道穿标题。最克制，最像研究机构。</p>
+        <a class="shot" href="a-swiss.html" aria-label="打开甲方向原型"><img src="shots/a-hero.png" alt="甲方向首屏"></a>
+        <div class="links"><a href="a-swiss.html">打开原型</a><a href="shots/a-1440.png">1440</a><a href="shots/a-768.png">768</a><a href="shots/a-390.png">390</a></div>
+      </figure>
+
+      <figure class="card" style="margin:0">
+        <div class="tag">乙</div>
+        <h2>编辑长文</h2>
+        <p>8/4 非对称 + 132px 陈述句海报 + 山脊切分。最编辑，也最冒险。</p>
+        <a class="shot" href="b-editorial.html" aria-label="打开乙方向原型"><img src="shots/b-hero.png" alt="乙方向首屏"></a>
+        <div class="links"><a href="b-editorial.html">打开原型</a><a href="shots/b-1440.png">1440</a><a href="shots/b-768.png">768</a><a href="shots/b-390.png">390</a></div>
+      </figure>
+
+      <figure class="card" style="margin:0">
+        <div class="tag">丙</div>
+        <h2>轨道解构</h2>
+        <p>椭圆当版式骨架 + 四节点对应四条业务。最有辨识度，也最抢眼。</p>
+        <a class="shot" href="c-orbit.html" aria-label="打开丙方向原型"><img src="shots/c-hero.png" alt="丙方向首屏"></a>
+        <div class="links"><a href="c-orbit.html">打开原型</a><a href="shots/c-1440.png">1440</a><a href="shots/c-768.png">768</a><a href="shots/c-390.png">390</a></div>
+      </figure>
+    </div>
+  </section>
+
+  <section class="section">
+    <h3>整页</h3>
+    <div class="grid">
+      <figure style="margin:0"><a class="shot" href="a-swiss.html"><img src="shots/a-1440.png" alt="甲方向整页"></a></figure>
+      <figure style="margin:0"><a class="shot" href="b-editorial.html"><img src="shots/b-1440.png" alt="乙方向整页"></a></figure>
+      <figure style="margin:0"><a class="shot" href="c-orbit.html"><img src="shots/c-1440.png" alt="丙方向整页"></a></figure>
+    </div>
+  </section>
+
+  <section class="section">
+    <h3>对比</h3>
+    <table>
+      <thead><tr><th></th><th>甲 · 瑞士宋体</th><th>乙 · 编辑长文</th><th>丙 · 轨道解构</th></tr></thead>
+      <tbody>
+        <tr><td>结构</td><td>12 栏，发丝竖线贯穿全页</td><td>8/4 非对称 + 132px 陈述句</td><td>椭圆骨架 + 四节点</td></tr>
+        <tr><td>字体</td><td>宋体 H1 + Georgia 数字</td><td>宋体 H1 + 海报级陈述句</td><td>宋体 H1 + Georgia 数字</td></tr>
+        <tr><td>动效</td><td>轨道绘制 + 淡入上移</td><td>遮罩上移 + 0.15× 视差</td><td>轨道绘制 + 节点序列 + 旋转</td></tr>
+        <tr><td>logo 解构</td><td>轨道弧 + 节点压顶线</td><td>山脊切分 + 天际线节奏</td><td>椭圆当骨架 + 节点分区</td></tr>
+        <tr><td>最大风险</td><td>太安静，四条业务像索引</td><td>同一句话说了两遍</td><td>轨道太抢字，移动端偏重</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="section">
+    <h3>我的建议</h3>
+    <div class="rec">
+      <p style="margin:0 0 8px"><strong>以甲为底</strong>：首屏最清楚、最像研究机构，宋体大字撑得住「专业」。<strong>借丙的「节点落在轨道上」</strong>搬到「我们做什么」——甲现在这一段最像通用咨询站，丙这一段最有 AICC 自己的样子。<strong>借乙的新闻横条和山脊分隔线</strong>放在署名带前，让页面有编辑节奏。</p>
+      <p style="margin:0;color:var(--muted);font-size:14px">如果你想要更强的第一眼，选丙做底，再把甲的排版纪律带进去；乙适合作为「第二屏陈述句」的组件，而不是整站骨架。</p>
+    </div>
+  </section>
+
+  <p class="note">原型文件在 <code>_scratch/svc-platform/prototype/v1/</code>，不碰 <code>web/</code>。截图：1440 / 768 为视口截图，390 为同宽 iframe 截图（Windows Chrome 最小窗口 500px 的限制）。选定的方向折进 11ty 模板后才算进 main。</p>
+</div>
+</body>
+</html>

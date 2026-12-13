@@ -1,0 +1,462 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>产学研中心 · 香港中文大学（深圳）人工智能学院</title>
+<meta name="description" content="连接产业、社会与课堂，让真实问题成为学生的真课题。香港中文大学（深圳）人工智能学院产学研中心（AICC）。">
+<script>
+(function(){
+  var d=document.documentElement;
+  d.classList.add('js');
+  if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
+    d.classList.add('anim');
+    /* 入场动画最长 1.9s；2s 后强制落回终态，动画时钟异常也不影响可读性 */
+    setTimeout(function(){ d.classList.remove('anim'); }, 2000);
+  }
+})();
+</script>
+<style>
+/* ============================================================
+   方向丙 · 轨道解构（Mila + AICC 母题）
+   线宽三档：0.5% / 0.8% / 1.8% × 所在图形高
+     · hero 椭圆 H=816  → 4.08 / 6.53 / 14.7
+     · 段落轨道 H=560   → 2.80 / 4.48 / 10.08
+     · 版式构件 H=200   → 1.00 / 1.60 / 3.60
+   椭圆参数：−6.31°，轴比 0.295，带厚 20% H
+   ============================================================ */
+:root{
+  --paper:#FAF4E8;
+  --navy:#011071;
+  --orange:#FD6B05;
+  --ink:#111;
+  --serif:"Noto Serif SC","Source Han Serif SC","Songti SC",SimSun,serif;
+  --sans:"PingFang SC","Noto Sans SC","Microsoft YaHei",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --latin:Georgia,"Times New Roman",serif;
+  --w1:1px; --w2:1.6px; --w3:3.6px;
+  --pad:5.556%;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{background:var(--paper);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+body{
+  margin:0;background:var(--paper);color:var(--ink);
+  font-family:var(--sans);font-size:15px;line-height:1.75;
+  padding-bottom:56px; /* 固定原型条 */
+}
+img{max-width:100%;display:block}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--orange);outline-offset:4px}
+.skip{position:absolute;left:-9999px;top:0;background:var(--navy);color:var(--paper);padding:12px 18px;z-index:100}
+.skip:focus{left:12px;top:12px}
+.lat{font-family:var(--latin);font-style:normal;letter-spacing:.01em}
+
+/* ---------- header ---------- */
+.hdr{position:relative;z-index:6;background:var(--paper)}
+.hdr-in{display:flex;align-items:center;justify-content:space-between;height:88px;padding:0 var(--pad);border-bottom:var(--w1) solid var(--navy)}
+.brand{display:flex;align-items:center;gap:16px;text-decoration:none;color:var(--navy)}
+.brand-en{font-family:var(--latin);font-size:19px;line-height:1;letter-spacing:.26em;padding-top:3px}
+.brand-sep{width:var(--w1);height:19px;background:var(--navy)}
+.brand-cn{font-family:var(--serif);font-size:15px;letter-spacing:.18em;font-weight:500}
+.nav{display:flex;gap:38px}
+.nav a{position:relative;display:block;padding:8px 0;font-size:14px;letter-spacing:.1em;color:var(--navy);text-decoration:none}
+.nav a::after{content:"";position:absolute;left:0;right:0;bottom:2px;height:2px;background:var(--orange);transform:scaleX(0);transform-origin:0 50%;transition:transform .35s cubic-bezier(.2,.7,.2,1)}
+.nav a:hover::after,.nav a:focus-visible::after{transform:scaleX(1)}
+
+/* ---------- hero ---------- */
+.hero{position:relative;aspect-ratio:1440/1080;overflow:hidden}
+.hero .orbit{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;transform-origin:50% 42.9%;will-change:transform}
+/* 入场动画：基础态=终态；.anim 由 JS 加、2s 后必被移除，
+   保证动画时钟被冻结时（截图）页面仍落在终态 */
+.rail{fill:none;stroke:var(--navy);stroke-dasharray:1;stroke-dashoffset:0}
+.anim .rail{stroke-dashoffset:1;animation:draw 1.7s cubic-bezier(.33,0,.1,1) forwards}
+.anim .rail-b{animation-delay:.16s}
+@keyframes draw{to{stroke-dashoffset:0}}
+.orbit-g{transform-box:view-box;transform-origin:720px 480px;transform:rotate(-6.31deg)}
+.anim .orbit-g{animation:settle 1.6s cubic-bezier(.22,.8,.2,1) both}
+@keyframes settle{from{transform:rotate(-2.31deg)}to{transform:rotate(-6.31deg)}}
+.tick{stroke:var(--navy);stroke-width:4.08;opacity:1;transform-box:fill-box;transform-origin:50% 0}
+.anim .tick{opacity:0;animation:tickin .6s 1.02s ease-out forwards}
+@keyframes tickin{from{opacity:0;transform:scaleY(.15)}to{opacity:1;transform:scaleY(1)}}
+
+.hero .eyebrow{position:absolute;left:var(--pad);top:3.9%;margin:0;font-size:11px;letter-spacing:.34em;color:var(--navy);text-indent:.02em}
+.h1{
+  position:absolute;left:var(--pad);top:35.1%;margin:0;
+  font-family:var(--serif);font-weight:500;color:var(--navy);
+  font-size:clamp(56px,8vw,132px);line-height:1.08;letter-spacing:.005em;
+}
+.h1 .l{display:block;overflow:hidden;padding-bottom:.06em}
+.h1 .l>i{display:block;font-style:normal;transform:none}
+.anim .h1 .l>i{transform:translateY(114%);animation:rise 1s cubic-bezier(.16,1,.3,1) forwards}
+.anim .h1 .l:nth-child(1)>i{animation-delay:.1s}
+.anim .h1 .l:nth-child(2)>i{animation-delay:.2s}
+@keyframes rise{to{transform:translateY(0)}}
+.h1 em{font-family:var(--latin);font-style:normal;font-size:.94em;letter-spacing:.02em}
+.deck{position:absolute;left:var(--pad);top:63%;margin:0;max-width:34em;font-size:19px;line-height:1.75;color:var(--ink);letter-spacing:.01em}
+
+.entries{position:absolute;left:var(--pad);right:var(--pad);top:82.1%;display:grid;grid-template-columns:1fr 1fr;gap:3.2%}
+.entry{position:relative;display:flex;flex-direction:column;justify-content:space-between;height:100px;padding-top:14px;border-top:var(--w2) solid var(--navy);background:var(--paper);text-decoration:none;color:var(--navy)}
+.entry-k{font-size:11px;letter-spacing:.3em;color:var(--navy)}
+.entry-t{font-family:var(--serif);font-weight:600;font-size:25px;line-height:1.3;margin-top:4px;display:inline-block;background-image:linear-gradient(var(--orange),var(--orange));background-repeat:no-repeat;background-size:0% 2px;background-position:0 100%;transition:background-size .45s cubic-bezier(.2,.7,.2,1);padding-bottom:3px}
+.entry:hover .entry-t,.entry:focus-visible .entry-t{background-size:100% 2px}
+.entry-d{font-size:14px;line-height:1.6;color:var(--ink);margin-top:2px}
+.entry-arrow{position:absolute;right:0;top:10px;font-family:var(--latin);font-size:20px;color:var(--navy);transition:transform .4s ease,color .3s}
+.entry:hover .entry-arrow{transform:translateX(6px);color:var(--orange)}
+
+/* ---------- 轨道段（四条） ---------- */
+.track{position:relative;border-bottom:var(--w2) solid var(--navy)}
+.track svg{display:block;width:100%;height:auto}
+.track .label{position:absolute;left:var(--pad);top:30%;margin:0;font-family:var(--serif);font-weight:600;font-size:36px;line-height:1.2;letter-spacing:.02em;color:var(--navy)}
+.node{cursor:default;transform-box:fill-box;transform-origin:center;opacity:1;transform:none}
+.anim .node{opacity:0;transform:scale(.3)}
+.anim .node.in{animation:pop .6s cubic-bezier(.2,.9,.25,1) forwards}
+@keyframes pop{to{opacity:1;transform:scale(1)}}
+.plumb{stroke:var(--navy);stroke-width:2.8;stroke-dasharray:1;stroke-dashoffset:0}
+.anim .plumb{stroke-dashoffset:1}
+.anim .plumb.in{animation:draw .8s .1s cubic-bezier(.33,0,.1,1) forwards}
+
+.four{display:grid;grid-template-columns:repeat(4,1fr);gap:2.222%;padding:44px var(--pad) 150px}
+.four-item{position:relative;padding-top:0}
+.four-item .n{font-family:var(--latin);font-size:13px;letter-spacing:.14em;color:var(--navy)}
+.four-item h3{font-family:var(--serif);font-weight:600;font-size:24px;line-height:1.4;margin:10px 0 12px;color:var(--navy);letter-spacing:.02em}
+.four-item p{margin:0;font-size:15px;line-height:1.9;color:var(--ink);letter-spacing:.01em}
+
+/* ---------- 动态 ---------- */
+.news{border-top:var(--w2) solid var(--navy)}
+.news-in{padding:84px var(--pad) 120px;display:grid;grid-template-columns:19% 1fr auto;gap:3%;align-items:start}
+.sec-label{margin:6px 0 0;font-size:11px;letter-spacing:.34em;color:var(--navy)}
+.news-item .meta{margin:0 0 14px;font-size:13px;letter-spacing:.08em;color:var(--navy);display:flex;gap:14px;align-items:baseline}
+.news-item .meta .date{font-family:var(--latin);font-size:13px;letter-spacing:.06em}
+.news-item h2{font-family:var(--serif);font-weight:600;font-size:34px;line-height:1.35;margin:0 0 8px;color:var(--navy);letter-spacing:.02em}
+.news-item .note{margin:0;font-size:12px;letter-spacing:.06em;color:var(--navy);opacity:1}
+.news .more{align-self:start;margin-top:6px;font-size:13px;letter-spacing:.06em;color:var(--navy);text-decoration:none;position:relative;padding-bottom:4px}
+.news .more::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--orange);transform:scaleX(0);transform-origin:0 50%;transition:transform .35s}
+.news .more:hover::after,.news .more:focus-visible::after{transform:scaleX(1)}
+
+/* ---------- 机构署名 ---------- */
+.sig{border-top:var(--w3) solid var(--navy)}
+.sig-in{padding:76px var(--pad) 130px;display:grid;grid-template-columns:19% 1fr;gap:3%}
+.logos{display:flex;align-items:flex-end;gap:64px}
+.logos figure{margin:0}
+.logos figcaption{margin-top:14px;font-size:11px;letter-spacing:.16em;color:var(--navy)}
+.logos img{mix-blend-mode:multiply}
+.crest img{width:140px}
+.sai img{width:142px}
+.lock img{width:200px}
+
+/* ---------- footer ---------- */
+.ft{position:relative;background:transparent}
+.ridge{display:block;width:100%;height:176px}
+.ft-body{background:var(--navy);color:var(--paper);padding:64px 0 150px}
+.ft-in{padding:0 var(--pad);display:grid;grid-template-columns:1fr auto;gap:40px;align-items:start}
+.ft-in p{margin:0;font-size:12px;line-height:2;letter-spacing:.04em}
+.ft-links{display:flex;gap:28px;font-size:12px;letter-spacing:.06em}
+.ft-links a{text-decoration:none;border-bottom:var(--w1) solid transparent;padding-bottom:2px;transition:border-color .3s}
+.ft-links a:hover,.ft-links a:focus-visible{border-bottom-color:var(--orange)}
+.ft-mail{margin-top:10px;font-family:var(--latin);font-size:12px;letter-spacing:.04em}
+
+/* ---------- 原型切换条 ---------- */
+.proto{position:fixed;left:0;right:0;bottom:0;z-index:50;height:56px;background:#000;color:#fff;display:flex;align-items:center;gap:22px;padding:0 20px;font-size:12px;letter-spacing:.06em}
+.proto .tag{font-family:var(--latin);letter-spacing:.18em;color:#fff;opacity:.55}
+.proto a{color:#fff;text-decoration:none;display:flex;align-items:center;gap:7px;opacity:.62;transition:opacity .25s}
+.proto a:hover,.proto a:focus-visible{opacity:1}
+.proto a[aria-current="page"]{opacity:1}
+.proto .dot{width:7px;height:7px;border-radius:50%;background:var(--orange);display:none}
+.proto a[aria-current="page"] .dot{display:block}
+.proto .grp{display:flex;gap:22px;margin-left:auto}
+
+/* ---------- 移动轨道（默认隐藏） ---------- */
+.orbit-m{display:none}
+
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important}
+  .rail,.plumb{stroke-dashoffset:0}
+  .node,.tick{opacity:1;transform:none}
+  .h1 .l>i{transform:none}
+  .orbit-g{transform:rotate(-6.31deg)}
+}
+
+/* ============================================================
+   移动 / 窄屏
+   ============================================================ */
+@media (max-width:999px){
+  :root{--pad:20px}
+  .hdr-in{height:64px}
+  .brand-en{font-size:16px;letter-spacing:.22em}
+  .brand-cn{font-size:13px;letter-spacing:.12em}
+  .brand{gap:11px}
+  .brand-sep{height:15px}
+  .nav{gap:18px}
+  .nav a{font-size:12px;letter-spacing:.04em;padding:6px 0}
+
+  .hero{aspect-ratio:auto;height:auto;padding:0 0 26px;overflow:hidden}
+  .hero .orbit{display:none}
+  .orbit-m{display:block;position:absolute;left:0;right:0;top:0;width:100%;height:auto;pointer-events:none}
+  .hero .eyebrow{position:static;margin:0;padding:calc(65vw + 16px) var(--pad) 0}
+  .h1{position:static;margin:16px 0 0;padding:0 var(--pad);font-size:clamp(40px,10.2vw,64px);line-height:1.16}
+  .deck{position:static;margin:20px 0 0;padding:0 var(--pad);font-size:16px;max-width:22em}
+  .entries{position:static;margin:40px 0 0;padding:0 var(--pad);grid-template-columns:1fr;gap:0}
+  .entry{height:auto;padding:16px 0 30px}
+  .entry-t{font-size:21px}
+  .entry-d{font-size:13.5px;padding-right:34px;max-width:24em}
+
+  .track{margin-top:0}
+  .track svg{display:none}
+  .track{border-bottom:none;padding:0}
+  .track .label{position:static;margin:0;padding:0 var(--pad) 14px;text-align:left}
+
+  .four{grid-template-columns:1fr;gap:0;padding:2px var(--pad) 22px}
+  .four-item{padding:14px 0 14px 26px;position:relative}
+  .four-item::before{content:"";position:absolute;left:0;top:34px;width:11px;height:11px;border-radius:50%;background:var(--orange);box-shadow:0 0 0 3px var(--paper),0 0 0 4.5px var(--navy)}
+  .four-item::after{content:"";position:absolute;left:4.5px;top:34px;bottom:-20px;width:1px;background:var(--navy)}
+  .four-item:last-child::after{display:none}
+  .four-item h3{font-size:19px;margin:6px 0 8px}
+  .four-item p{font-size:13.5px;line-height:1.85;max-width:26em}
+
+  .news-in{grid-template-columns:1fr;gap:12px;padding:18px var(--pad) 18px}
+  .news-item h2{font-size:23px}
+  .news .more{margin-top:0}
+  .sec-label{margin:0}
+
+  .sig-in{grid-template-columns:1fr;gap:16px;padding:18px var(--pad) 16px}
+  .logos{gap:28px;flex-wrap:wrap;align-items:flex-end}
+  .crest img{width:104px}
+  .sai img{width:106px}
+  .lock img{width:166px}
+  .logos figcaption{font-size:10px;letter-spacing:.1em}
+
+  .ridge{height:32px}
+  .ft-in{grid-template-columns:1fr;gap:12px;padding-top:0}
+  .ft-links{gap:20px;flex-wrap:wrap}
+  .ft-body{padding:24px 0 18px}
+
+  .proto{gap:12px;padding:0 14px;font-size:11px}
+  .proto .grp{gap:14px;margin-left:auto}
+  .proto .tag{display:none}
+}
+@media (max-width:560px){
+  .hdr-in{height:60px}
+  .brand-en{font-size:15px;letter-spacing:.18em}
+  .brand-cn{font-size:12px;letter-spacing:.08em}
+  .brand{gap:9px}
+  .brand-sep{height:13px}
+  .nav{gap:13px}
+  .nav a{font-size:11px;letter-spacing:0;padding:5px 0}
+}
+@media (max-width:420px){
+  .proto .grp a span.t{display:none}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">跳到主要内容</a>
+
+<header class="hdr">
+  <div class="hdr-in">
+    <a class="brand" href="#" aria-label="AICC 产学研中心 首页">
+      <span class="brand-en">AICC</span>
+      <span class="brand-sep" aria-hidden="true"></span>
+      <span class="brand-cn">产学研中心</span>
+    </a>
+    <nav class="nav" aria-label="主导航">
+      <a href="#">中心</a>
+      <a href="#">动态</a>
+      <a href="#">合作与联系</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <!-- ================= HERO ================= -->
+  <section class="hero" aria-labelledby="h1">
+    <!-- 椭圆轨道：截面 = 两条轨，间距 20% H（带厚），−6.31°，轴比 0.295 -->
+    <svg class="orbit" viewBox="0 0 1440 1080" aria-hidden="true" focusable="false">
+      <g class="orbit-g">
+        <ellipse class="rail rail-a" cx="720" cy="480" rx="1017" ry="408" pathLength="1" stroke-width="14.7"/>
+        <ellipse class="rail rail-b" cx="720" cy="480" rx="1017" ry="245" pathLength="1" stroke-width="6.53"/>
+      </g>
+      <!-- 两条从轨道垂到入口的连线 -->
+      <line class="tick" x1="80" y1="857" x2="80" y2="985" style="animation-delay:1.2s"/>
+      <line class="tick" x1="740" y1="890" x2="740" y2="985" style="animation-delay:1.3s"/>
+    </svg>
+
+    <!-- 移动端：同一椭圆的裁切（−6.31°、轴比 0.295、带厚 20% 图形高），
+         上带在标题之上掠过，标题落在椭圆内侧 -->
+    <svg class="orbit-m" viewBox="0 0 390 340" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+      <g transform="rotate(-6.31 195 400)">
+        <ellipse class="rail" cx="195" cy="400" rx="1017" ry="300" pathLength="1" stroke-width="9"/>
+        <ellipse class="rail" cx="195" cy="400" rx="1017" ry="180" pathLength="1" stroke-width="4.5"/>
+      </g>
+    </svg>
+
+    <p class="eyebrow">产学研中心 · 香港中文大学（深圳）人工智能学院</p>
+
+    <h1 class="h1" id="h1">
+      <span class="l"><i>探索 <em>AI</em> 时代</i></span>
+      <span class="l"><i>人才培养的新模式</i></span>
+    </h1>
+
+    <p class="deck">连接产业、社会与课堂，让真实问题成为学生的真课题。</p>
+
+    <div class="entries">
+      <a class="entry" href="#">
+        <span class="entry-k">产业合作</span>
+        <span class="entry-t">带着真实问题来</span>
+        <span class="entry-d">项目共建、联合研究、课程合作。</span>
+        <span class="entry-arrow" aria-hidden="true">&#8594;</span>
+      </a>
+      <a class="entry" href="#">
+        <span class="entry-k">学生培养</span>
+        <span class="entry-t">在真实项目里学习</span>
+        <span class="entry-d">AI探索、AI实战、毕业设计、TIDE、IUIN。</span>
+        <span class="entry-arrow" aria-hidden="true">&#8594;</span>
+      </a>
+    </div>
+  </section>
+
+  <!-- ================= 四条：节点落在轨道上 ================= -->
+  <section class="track" aria-labelledby="what">
+    <svg viewBox="0 0 1440 400" aria-hidden="true" focusable="false">
+      <g>
+        <ellipse class="rail rail-c" cx="720" cy="-240" rx="1600" ry="516" pathLength="1" stroke-width="7.56"/>
+        <ellipse class="rail rail-d" cx="720" cy="-240" rx="1600" ry="404" pathLength="1" stroke-width="3.36"/>
+      </g>
+      <line class="plumb" x1="80"   y1="298" x2="80"   y2="400" pathLength="1"/>
+      <line class="plumb" x1="416"  y1="299" x2="416"  y2="400" pathLength="1"/>
+      <line class="plumb" x1="752"  y1="275" x2="752"  y2="400" pathLength="1"/>
+      <line class="plumb" x1="1088" y1="228" x2="1088" y2="400" pathLength="1"/>
+      <!-- 节点 Ø 4.13% H ≈ 17，压纸环把轨道切断 -->
+      <g class="node"><circle cx="80"   cy="298" r="12" fill="#FAF4E8"/><circle cx="80"   cy="298" r="8.67" fill="#FD6B05" stroke="#011071" stroke-width="2.1"/></g>
+      <g class="node"><circle cx="416"  cy="299" r="12" fill="#FAF4E8"/><circle cx="416"  cy="299" r="8.67" fill="#FD6B05" stroke="#011071" stroke-width="2.1"/></g>
+      <g class="node"><circle cx="752"  cy="275" r="12" fill="#FAF4E8"/><circle cx="752"  cy="275" r="8.67" fill="#FD6B05" stroke="#011071" stroke-width="2.1"/></g>
+      <g class="node"><circle cx="1088" cy="228" r="12" fill="#FAF4E8"/><circle cx="1088" cy="228" r="8.67" fill="#FD6B05" stroke="#011071" stroke-width="2.1"/></g>
+    </svg>
+    <h2 class="label" id="what">我们做什么</h2>
+  </section>
+
+  <section class="four" aria-label="我们做什么">
+    <div class="four-item">
+      <span class="n">01</span>
+      <h3>连接真实世界</h3>
+      <p>把企业与社会中的真实问题带进校园。</p>
+    </div>
+    <div class="four-item">
+      <span class="n">02</span>
+      <h3>建设实践教育体系</h3>
+      <p><span class="lat">AIE1901–1904</span>、<span class="lat">AIE3901–3902</span>、<span class="lat">AIE4901–4902</span>。</p>
+    </div>
+    <div class="four-item">
+      <span class="n">03</span>
+      <h3>支持学生社区</h3>
+      <p><span class="lat">TIDE Club</span> 与学习社区。</p>
+    </div>
+    <div class="four-item">
+      <span class="n">04</span>
+      <h3>连接产学研资源</h3>
+      <p>教师、学生、企业、科研机构；项目走向科研、开源、专利与创业。</p>
+    </div>
+  </section>
+
+  <!-- ================= 动态 ================= -->
+  <section class="news" aria-labelledby="news-h">
+    <div class="news-in">
+      <p class="sec-label" id="news-h">动态</p>
+      <article class="news-item">
+        <p class="meta"><span class="date">2027 年 1 月</span><span>深圳中学</span></p>
+        <h2>AICC 首场对外宣讲</h2>
+        <p class="note">具体日期与主题待补</p>
+      </article>
+      <a class="more" href="#">全部动态 &#8594;</a>
+    </div>
+  </section>
+
+  <!-- ================= 机构署名 ================= -->
+  <section class="sig" aria-labelledby="sig-h">
+    <div class="sig-in">
+      <p class="sec-label" id="sig-h">机构署名</p>
+      <div class="logos">
+        <figure class="crest">
+          <img src="assets/crest.png" alt="香港中文大学（深圳）校徽">
+          <figcaption>香港中文大学（深圳）</figcaption>
+        </figure>
+        <figure class="sai">
+          <img src="assets/sai.png" alt="香港中文大学（深圳）人工智能学院院徽">
+          <figcaption>人工智能学院</figcaption>
+        </figure>
+        <figure class="lock">
+          <img src="assets/aicc-lockup.png" alt="AICC 产学研中心标识">
+          <figcaption>产学研中心 · AICC</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- ================= FOOTER ================= -->
+<footer class="ft">
+  <svg class="ridge" viewBox="0 0 1440 150" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+    <path fill="#011071" d="M0,150 L0,96 L118,72 L214,92 L338,40 L438,74 L556,30 L700,68 L820,26 L946,62 L1078,36 L1190,84 L1312,58 L1440,88 L1440,150 Z"/>
+    <path fill="none" stroke="#FAF4E8" stroke-width="1" d="M0,96 L118,72 L214,92 L338,40 L438,74 L556,30 L700,68 L820,26 L946,62 L1078,36 L1190,84 L1312,58 L1440,88"/>
+
+  </svg>
+  <div class="ft-body">
+    <div class="ft-in">
+      <div>
+        <p>© 2026 香港中文大学（深圳）人工智能学院产学研中心</p>
+        <p class="ft-mail">ciac4sai@cuhk.edu.cn</p>
+      </div>
+      <nav class="ft-links" aria-label="页脚链接">
+        <a href="https://sai.cuhk.edu.cn/zh-hans/page/80" target="_blank" rel="noopener">学院官网 &#8599;</a>
+        <a href="#">TIDE Club</a>
+        <a href="#">IUIN 课题组</a>
+      </nav>
+    </div>
+  </div>
+</footer>
+
+<!-- ================= 原型切换条 ================= -->
+<nav class="proto" aria-label="原型方向切换">
+  <span class="tag">AICC SITE V1</span>
+  <span>方向</span>
+  <span class="grp">
+    <a href="a-swiss.html"><span class="dot" aria-hidden="true"></span>甲 · 瑞士宋体</a>
+    <a href="b-editorial.html"><span class="dot" aria-hidden="true"></span>乙 · 编辑长文</a>
+    <a href="c-orbit.html" aria-current="page"><span class="dot" aria-hidden="true"></span>丙 · 轨道解构</a>
+  </span>
+</nav>
+
+<script>
+(function(){
+  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var nodes = Array.prototype.slice.call(document.querySelectorAll('.node'));
+  var plumbs = Array.prototype.slice.call(document.querySelectorAll('.plumb'));
+  function show(){
+    nodes.forEach(function(n,i){ setTimeout(function(){ n.classList.add('in'); }, i*110); });
+    plumbs.forEach(function(p){ p.classList.add('in'); });
+  }
+  if(reduce){ nodes.forEach(function(n){n.classList.add('in')}); return; }
+  if(!('IntersectionObserver' in window)){ show(); return; }
+  var io = new IntersectionObserver(function(es){
+    es.forEach(function(e){
+      if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); }
+    });
+  },{threshold:.12, rootMargin:'0px 0px -8% 0px'});
+  nodes.forEach(function(n){ io.observe(n); });
+  plumbs.forEach(function(p){ io.observe(p); });
+
+  /* 轨道轻微旋转 + 视差：滚动 0→1.6°、位移 0.03× */
+  var svg = document.querySelector('.orbit');
+  if(!svg) return;
+  var raf = false;
+  function frame(){
+    var y = Math.min(window.scrollY || 0, 900);
+    var rot = (y / 800) * 1.6;
+    svg.style.transform = 'translateY(' + (-y*0.03).toFixed(2) + 'px) rotate(' + rot.toFixed(3) + 'deg)';
+    raf = false;
+  }
+  addEventListener('scroll', function(){
+    if(!raf){ raf = true; requestAnimationFrame(frame); }
+  }, {passive:true});
+})();
+</script>
+</body>
+</html>
