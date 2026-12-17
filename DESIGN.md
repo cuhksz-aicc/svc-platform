@@ -54,10 +54,10 @@
 | ink on cream-band | 16.49:1 |
 | orange on paper / cream-band | 2.76:1 / 2.52:1（永不做文字） |
 | 标签（kicker / 机构英文 / rail label / 页脚 label 等，含不透明度） | 全部 ≥ 4.5:1 |
-| team role（11px，navy .82） | 9.65:1 |
+| team role（12px，navy .82） | 9.65:1 |
 | rail 序号（30% → 60%） | 4.64:1 on paper；4.54:1 on cream-band |
 
-标签的不透明度固定在 CSS 中（如 kicker `.78`、rail label `.8`、机构英文 `.72`、页脚 label `.55`）；改色/改透明度必须重跑 `npm run check:contrast`。字号下限 11px 由 `check:type` 检查。
+标签的不透明度固定在 CSS 中（如 kicker `.78`、rail label `.8`、机构英文 `.72`、页脚 label `.55`）；改色/改透明度必须重跑 `npm run check:contrast`。字号下限 12px 由 `check:type` 检查（2026-12-17 design owner 决定）。
 
 ## 3. Typography
 
@@ -83,14 +83,14 @@
 | `--fs-brand` / `--fs-brand-cn` | `clamp(24px,2.3vw,32px)` / `clamp(13px,1.05vw,15px)` | 页头 AICC / 产学研中心 |
 | `--fs-hero-sub` | `clamp(17px,1.55vw,22px)` | 首屏副线 |
 | `--fs-footer-mark` | `clamp(30px,3.2vw,44px)` | 页脚 AICC |
-| `--fs-kicker` | `clamp(11px,.85vw,12px)` | 英文全名 kicker（≥11） |
+| `--fs-kicker` | `clamp(12px,.9vw,13px)` | 英文全名 kicker（≥12） |
 | `--fs-body` / `--fs-body-sm` | `16px` / `14.5px` | 正文 / 紧凑正文（四业务说明等） |
 | `--fs-small` | `13px` | 小字、新闻日期、机构名 |
 | `--fs-meta` | `12px` | 页脚联系/外链文字、数字 meta |
-| `--fs-label` | `11px` | 标签/小注/脚注；**下限** |
+| `--fs-label` | `12px` | 标签/小注/脚注；**下限**（2026-12-17 design owner 决定 12px） |
 | `--fs-14` | `14px` | 页脚品牌中文、新闻日期的拉丁数字 |
 
-排版规则：正文 `16px/1.75`；小字 `13px/1.5`；标签 `11px/1.4`。行长 24–32 汉字（正文段落用 `max-width:26em`，四业务/入口短行用 17em，机构英文用 30em）。中文标题手动断行（H1 三行、入口两行等）。不用粗体堆层级；字重只用 Chinese 500 / Latin 400–500。
+排版规则：正文 `16px/1.75`；小字 `13px/1.5`；标签 `12px/1.4`。行长 24–32 汉字（正文段落用 `max-width:26em`，四业务/入口短行用 17em，机构英文用 30em）。中文标题手动断行（H1 三行、入口两行等）。不用粗体堆层级；字重只用 Chinese 500 / Latin 400–500。
 
 `lang="en"` 用于英文机构全名、AICC、AI、数字日期、TIDE/IUIN 等拉丁片段；中文段落保持 `lang="zh-CN"`。
 
@@ -120,7 +120,7 @@
 - 动效 token：`--time-<ms>ms`（每个时长/延迟一个 token）与 `--ease: cubic-bezier(.22,.68,.16,1)`。主要值：轨道绘制 1.9s（accent 1.2s，节点 .5s，延迟 1.02–1.38s）；H1 遮罩/上移 .95s（延迟 .28/.4/.52s）；reveal .85s；rule 1.1s；四业务轨道 1.35s、accent .6s、垂线 .8s；hover 下划线 .5s；导航 .45s；入口 .55s；页脚 .4s；skip .2s。
 - 交互：导航/入口/新闻/页脚链接的橙色下划线由 `scaleX` 展开；入口/新闻箭头右移 5–6px；hover/focus-visible 都触发；focus 不被动画吃掉。
 - `prefers-reduced-motion: reduce`：动画/过渡关闭，`[data-reveal]`、H1、轨道/节点/垂线直接到终态；`scroll-behavior: auto`。
-- 动效强度：2026-12-17 约定先做 Tier 1；后续视觉 QA 看实际效果后再决定是否加 Tier 2。DOM 结构已按 Tier 1 组织；升级时改 CSS/JS，不改视觉结构。
+- 动效强度：Tier 1；design owner 2026-12-17 审定 Tier 1 足够，不加 Tier 2。DOM 结构已按 Tier 1 组织；若未来升级属新决定，改 CSS/JS、不改视觉结构。
 
 ## 7. Components
 
@@ -172,8 +172,8 @@
 | --- | --- | --- | --- |
 | 视觉方向 | 甲+丙+乙候选 | 甲+丙+乙 | 2026-12-13 选定；原型 final |
 | 山脊峰面 | `2px 橙线` | **藏蓝** | 保留原型对「两橙不同屏」的处理；避免 UI 橙与 SAI 标识橙相争；DESIGN.md 契约 |
-| 标签字号 | 11px 规范，原型里有 8–10px | 统一 **≥11px**，并用不透明度保证 AA | 2026-12-17 决定；原型微标签不照搬 |
-| 动效 | Tier 1 允许，Tier 2/3 可选 | **先 Tier 1**，后续视觉 QA 看实际效果再定是否 Tier 2 | 2026-12-17 决定 |
+| 标签字号 | 原 11px 规范，原型里有 8–10px | 统一 **12px**，并用不透明度保证 AA | 2026-12-17 决定；同日 design owner 从 11px 调到 12px（Lighthouse Best Practices 100） |
+| 动效 | Tier 1 允许，Tier 2/3 可选 | **Tier 1 足够**；design owner 2026-12-17 确认不加 Tier 2 | 2026-12-17 决定 |
 | 字体 | Noto Serif SC 500 + Newsreader 或 Source Serif 4 | **Noto Serif SC 500 + Newsreader**（变量 400–500 + 斜体 400） | 在 #13 允许范围内选定；拉丁只用 Newsreader |
 | 多页 | 4 页 + 404 | 按 brief §4 拆；首页轻，中心页放课程代码/四业务/团队/署名 | 2026-12-17 决定 |
 | 第一条动态 | 2027-01 深圳中学，日期/主题待补 | 2027 年 1 月 · 深圳中学 · AICC 首场对外宣讲；**日期/主题另行公布** | 2026-12-17 决定；不公开未确认信息 |
@@ -189,7 +189,7 @@
 - **字体**：`subset-fonts.mjs` 扫构建产出的 HTML 可见文本（去 script/style/标签）生成中文/拉丁子集；源字体固定 commit + SHA-256；OFL 文本随站。`check:fonts` 检查 WOFF2 头和大小预算。
 - **预览**：`npm run preview`（`PREVIEW=1`）→ `_preview/`；本地 `python3 -m http.server -d _preview 8080` 打开 `/preview.html`。正常 `npm run build` 不包含预览页。
 - **资产**：`assets/institutions/` 的 crest 38,140 B、SAI 21,281 B、lockup 72,860 B；`aicc-mark.png` 不入站。
-- **检查已通过**：`npm run check`（5 页/53 条链接；对比度 25 组；字号 78 条；`check:seo`：4 页 + 404、sitemap 4 URL、OG 1200×630、Organization JSON-LD）与预览页 `html-validate` / `check-fonts --site _preview`（6 页/69 条）；正常字体 88,828 B、预览页字体 89,548 B。最终视觉 QA / Lighthouse 由后续视觉 QA 覆盖。
+- **检查已通过**：`npm run check`（5 页/53 条链接；对比度 25 组；字号 78 条 ≥12；`check:seo`：4 页 + 404、sitemap 4 URL、OG 1200×630、Organization JSON-LD）与预览页 `html-validate` / `check-fonts --site _preview`（6 页/69 条）；正常字体 88,828 B、预览页字体 89,548 B。最终视觉 QA：Lighthouse mobile 4 页 Performance 100 / Accessibility 100 / Best Practices 100 / SEO 100（12px 标签）；design owner 2026-12-17 审阅通过（Tier 1 足够、视觉/内容整体通过）。
 - **部署回路**：未改 tag → GHCR → compose/digest → timer/rollback；未改 `build-image.yml`、compose、DNS/网关。站点未部署。
 - **原型分支**：`prototype/site-v1` 是 throwaway，不合并；`prototype/v1/final.html` 只作视觉来源。
 
@@ -198,7 +198,7 @@
 **Do**
 - 用 `site.css` 的 token 与组件；先改 `DESIGN.md` 再改页面。
 - 用完整 AICC lockup + 正确英文全名；alt 写全；校徽在大图位。
-- 标签 ≥11px；英文机构名 `lang="en"`；focus-visible 可见。
+- 标签 12px；英文机构名 `lang="en"`；focus-visible 可见。
 - 用藏蓝山脊；橙只做结构标记；对比度用脚本验证。
 - 新窗口外链带 `rel="noopener"` 与可见/可读提示。
 
