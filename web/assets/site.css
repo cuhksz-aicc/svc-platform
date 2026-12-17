@@ -584,7 +584,8 @@ h1 .h1-lat{
   display:block;margin-top:var(--space-2);font-family:var(--serif);font-weight:500;
   font-size:var(--fs-label);letter-spacing:.12em;line-height:1.8;opacity:.6;max-width:26em;
 }
-.foot-contact{grid-column:6/9;font-size:var(--fs-meta);line-height:2;opacity:.9}
+.foot-contact{grid-column:6/9;font-size:var(--fs-meta);line-height:2}
+.foot-contact .contact-body{display:block;opacity:.9}
 .foot-contact .h,.foot-links .h{
   display:block;margin-bottom:var(--space-14px);font-size:var(--fs-label);letter-spacing:.24em;opacity:.55;
 }

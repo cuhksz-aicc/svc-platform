@@ -8,8 +8,10 @@
     </div>
     <div class="foot-contact">
       <span class="h">{{ site.contact.label }}</span>
-      <a href="mailto:{{ site.contact.email }}" lang="en">{{ site.contact.email }}</a><br>
+      <span class="contact-body">
+        <a href="mailto:{{ site.contact.email }}" lang="en">{{ site.contact.email }}</a><br>
 {% for line in site.contact.addressLines %}{{ line }}{% if not loop.last %}<br>{% endif %}{% endfor %}
+      </span>
     </div>
     <div class="foot-links">
       <span class="h">{{ site.footer.linksLabel }}</span>
