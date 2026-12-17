@@ -1,0 +1,15 @@
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="index.html">产学研中心
+      <span>Center for Academia-Industry Innovation and Collaboration (AICC)</span>
+    </a>
+    <nav aria-label="主导航">
+      <ul>
+        <li><a href="index.html"{% if page.url == "/" %} aria-current="page"{% endif %}>首页</a></li>
+        <li><a href="about.html"{% if page.url == "/about.html" %} aria-current="page"{% endif %}>关于</a></li>
+        <li><a href="news.html"{% if page.url == "/news.html" %} aria-current="page"{% endif %}>新闻</a></li>
+        <li><a href="contact.html"{% if page.url == "/contact.html" %} aria-current="page"{% endif %}>联系</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>

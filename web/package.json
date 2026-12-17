@@ -1,0 +1,21 @@
+{
+  "name": "aicc-web",
+  "version": "0.1.0",
+  "private": true,
+  "description": "AICC 站点（11ty）",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build": "eleventy",
+    "dev": "eleventy --serve",
+    "check:html": "html-validate \"_site/**/*.html\"",
+    "check:links": "node scripts/check-links.mjs",
+    "check": "npm run check:html && npm run check:links"
+  },
+  "devDependencies": {
+    "@11ty/eleventy": "^3.1.8",
+    "html-validate": "^11.29.0"
+  }
+}

@@ -112,6 +112,7 @@ h3 { font-size: 1.05rem; margin: 0 0 6px; }
 .card h2 { margin-top: 0; }
 
 .meta { color: var(--muted); font-size: 0.85rem; }
+.news-more { margin-top: 24px; }
 
 ul { padding-left: 1.2rem; }
 li { margin: 4px 0; }

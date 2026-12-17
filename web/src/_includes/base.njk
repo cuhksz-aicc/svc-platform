@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ title }}</title>
+{% if description %}<meta name="description" content="{{ description }}">{% endif %}
+{% if robots %}<meta name="robots" content="{{ robots }}">{% endif %}
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <a class="skip" href="#main">跳到主要内容</a>
+  {% include "header.njk" %}
+  <main id="main" class="wrap">
+{{ content | safe }}
+  </main>
+  {% include "footer.njk" %}
+</body>
+</html>
