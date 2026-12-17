@@ -473,6 +473,20 @@ h1 .h1-lat{
 }
 .contact-links a:hover::after,.contact-links a:focus-visible::after{transform:scaleX(1)}
 
+/* ---------- 404（页面级） ---------- */
+.page-404{padding-bottom:var(--space-fluid-14)}
+.back-link{
+  display:inline-flex;align-items:center;gap:var(--space-4);position:relative;
+  padding-bottom:var(--space-4);font-family:var(--serif);font-weight:500;
+  font-size:var(--fs-h3);line-height:1.3;color:var(--navy);
+}
+.back-link::after{
+  content:"";position:absolute;left:0;right:0;bottom:0;height:var(--line-w-2);
+  background:var(--orange);transform:scaleX(0);transform-origin:left;
+  transition:transform var(--time-500ms) var(--ease);
+}
+.back-link:hover::after,.back-link:focus-visible::after{transform:scaleX(1)}
+
 /* =========================================================================
    03 动态 — 乙的横条，落在唯一的校徽米白面上
    ========================================================================= */

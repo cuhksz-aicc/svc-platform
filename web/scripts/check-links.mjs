@@ -10,8 +10,9 @@ if (allowPreview) expectedPages.push("preview.html");
 const expectedStatic = [
   "robots.txt",
   "sitemap.xml",
-  "favicon.svg",
-  "assets/style.css",
+  "favicon.png",
+  "apple-touch-icon.png",
+  "assets/og-image.png",
   "assets/site.css",
   "assets/institutions/crest.png",
   "assets/institutions/sai.png",

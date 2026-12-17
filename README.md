@@ -10,15 +10,15 @@ AICC 站点与 API（monorepo）。P1 只有 `web/`；`api/` 在 P2。
 | 路径 | 内容 |
 | --- | --- |
 | `DESIGN.md` | 站点 v1 设计契约：色板、字体、排版、组件、动效 |
-| `web/` | 11ty 站点（P1）：`src/` 模板/组件与 Markdown 新闻、`assets/`、`robots.txt`、`sitemap.xml`、`Dockerfile` |
+| `web/` | 11ty 站点（P1）：`src/` 模板/组件与 Markdown 新闻、`src/sitemap.njk`、`assets/`、`robots.txt`、`Dockerfile` |
 | `web/_site/` | 构建产物（不提交） |
 | `api/` | P2 的模块化单体 API |
 
-设计系统、8 个基础组件与 page-head/team/新闻页/联系页组合在 `DESIGN.md`、`web/assets/site.css`、`web/src/_includes/components/`；首页、中心页、动态页、合作与联系页已切到新设计，仅 404 仍用旧版 `assets/style.css`，迁移页用 `site-base.njk` + `assets/site.css`，两套样式不要同页加载。
+设计系统、8 个基础组件与 page-head/team/新闻页/联系页/404 组合在 `DESIGN.md`、`web/assets/site.css`、`web/src/_includes/components/`；全部 5 页使用 `site-base.njk` + `assets/site.css`，旧 `style.css`/旧布局已移除。SEO/OG、canonical、Organization JSON-LD、生成的 sitemap 与 `check:seo` 也已就位。
 
 ## 构建与发布
 
-- PR：`.github/workflows/ci.yml` 构建 Docker 镜像（不推送）；镜像的 Node 22 构建阶段运行 `npm ci`、`npm run build`、`npm run check`（HTML / 站内链接 / 字体预算 / 对比度 / 字号下限）。
+- PR：`.github/workflows/ci.yml` 构建 Docker 镜像（不推送）；镜像的 Node 22 构建阶段运行 `npm ci`、`npm run build`、`npm run check`（HTML / 站内链接 / 字体预算 / 对比度 / 字号下限 / SEO·OG·sitemap）。
 - tag `vX.Y.Z`：`.github/workflows/build-image.yml` 构建同一多阶段镜像（Node 构建 → Caddy），推 `ghcr.io/cuhksz-aicc/svc-platform-web`，带 tag 与 `sha-<short>`。
 - `ops-infra` 的 compose 以 digest 固定镜像；更新方式见 `ops-infra` 的 runbook。
 - `npm run build` 首次会从 Google Fonts 仓库固定 commit 下载 OFL 完整字体源到 `web/.cache/fonts/`（SHA-256 校验），只把子集输出到 `_site`；构建环境需要联网。字体许可见 `web/assets/fonts/`。

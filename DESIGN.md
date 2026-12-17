@@ -17,7 +17,7 @@
 - 站点：4 页 + 404；URL 保持 `/`、`/about.html`、`/news.html`、`/contact.html`、`/404.html`。
 - 受众与第一动作：产业伙伴 →「产业合作」→ `/contact.html`；学生 →「学生培养」→ `/about.html`；学院/学校/媒体 → 中心页与动态页。
 - 全站正文 ≤ 600 字；每页一个主张 + 3–6 个短块。
-- 首页使用 `site-base.njk` + `components/` + `assets/site.css`；其余旧版占位页保持历史样式 `assets/style.css`，迁移页用 `assets/site.css`。两个样式表不要同页加载。
+- 全部 5 页使用 `site-base.njk` + `components/` + `assets/site.css`；旧 `assets/style.css` 与 `base/header/footer` 旧布局已移除。
 - 非生产预览：`cd web && npm run preview` 生成 `_preview/preview.html`（`PREVIEW=1`，正常构建忽略 `src/preview.njk`）。
 
 ## 2. Colors
@@ -67,7 +67,7 @@
 - **字体栈**：`--serif: "Noto Serif SC","Newsreader","Songti SC","STSong",serif`；`--lat: "Newsreader",Georgia,"Times New Roman",serif`。
 - **加载**：`font-display: swap`；`site-base.njk` 预加载中文字体与 Newsreader 正体，首页/预览另预加载 Newsreader 斜体（`preloadItalic`）。运行时不请求 Google Fonts。
 - **字体来源/许可**：Google Fonts 仓库固定 commit `731277002495d04cd9790f1ae3eddd88ec55a887`；`scripts/subset-fonts.mjs` 首次构建把完整变量字体取到 `.cache/fonts/`（SHA-256 校验），再用 `subset-font` 只产出子集。OFL 文本在 `web/assets/fonts/OFL-NotoSerifSC.txt` / `OFL-Newsreader.txt`，随站发布。完整字体源不进 git、不进镜像最终层；构建环境首次需要联网。
-- **合计预算**：中文 ≤ 250KB、拉丁 ≤ 80KB、合计 ≤ 300KB；`check:fonts` 检查。当前实测：正常构建 34,960 + 53,648 = 88,608 B；预览页 34,960 + 54,368 = 89,328 B。
+- **合计预算**：中文 ≤ 250KB、拉丁 ≤ 80KB、合计 ≤ 300KB；`check:fonts` 检查。当前实测：正常构建 35,180 + 53,648 = 88,828 B；预览页 35,180 + 54,368 = 89,548 B。
 
 字号 token（`site.css` 为完整列表）：
 
@@ -146,7 +146,7 @@
 
 - **Contact page** `src/contact.njk`：page head「合作与联系」；`.sec.coop`（rail「01 合作」、h2「企业可以怎么合作」、`.coop-grid` 三列/≤640 单列、`.coop-item` 的 idx/h3/p）；`.sec.contact`（rail「02 联系」、h2「联系中心」、中心邮箱 `.contact-mail` mailto、完整地址 `.contact-address`、`.contact-links` 三个官方外链带 ↗ 与 `.sr` 新窗口提示）；数据 `site.cooperation`、`site.contact`、`site.externalLinks`；不放个人邮箱、电话、照片或未确认合作方。
 
-其余页面级组合（404、每页 SEO/OG/sitemap、最终视觉 QA）在各自页面复用本文 token。
+- **404 & SEO**：`src/404.njk` 用 page head「页面不存在」+ `.sec.page-404`（404/错误 rail）+ `.back-link`，`seo:false`、`robots:noindex`，不进 sitemap。4 个内容页共享 `site-base.njk` 的 canonical、OG/Twitter、Organization JSON-LD（`site.url`、`site.ogImage`、`site.contact`、`site.externalLinks[0]`；`parentOrganization` 学院→学校）；`seo != false` 时输出。`src/sitemap.njk` 生成 4 条、`lastmod` 取 `build.date`；robots 允许并指向 sitemap；OG 图 1200×630、favicon 64×64、apple-touch-icon 180×180；`check-seo` 验证。
 
 **预览**：不依赖 CDN 的本地页 `src/preview.njk` 依次渲染 Hero、Fact strip、Node-orbit、News band（取 Markdown 最新一条）、Signature；Header/Footer 由 `site-base.njk` 提供。`npm run preview` 输出 `_preview/preview.html`，正常 `npm run build` 不含它；不发布新 URL。
 
@@ -184,12 +184,12 @@
 
 ## 10. Implementation, build & QA
 
-- **11ty**：`web/eleventy.config.js`；新布局 `src/_includes/site-base.njk`；新组件在 `src/_includes/components/`；新样式 `assets/site.css`。首页、中心页、动态页与合作与联系页已使用 `site-base.njk` + `site.css`；仅 404 仍用旧版 `assets/style.css`，迁移页改用新布局与 `site.css`，两个样式表不要同页加载。
+- **11ty**：`web/eleventy.config.js`；新布局 `src/_includes/site-base.njk`；新组件在 `src/_includes/components/`；新样式 `assets/site.css`。全部 5 页使用 `site-base.njk` + `site.css`；旧 `style.css` / `base.njk` / `header.njk` / `footer.njk` 已移除。
 - **构建**：`npm ci && npm run build`（`eleventy` + `scripts/subset-fonts.mjs`）；`npm run check` = HTML 校验 + 站内链接 + 字体预算 + 对比度 + 字号下限。CI 的 `build` 检查在 Dockerfile 的 Node 22 构建阶段跑这些步骤（不另改 `ci.yml`）；最终镜像仍只有 Caddy + `/srv`。
 - **字体**：`subset-fonts.mjs` 扫构建产出的 HTML 可见文本（去 script/style/标签）生成中文/拉丁子集；源字体固定 commit + SHA-256；OFL 文本随站。`check:fonts` 检查 WOFF2 头和大小预算。
 - **预览**：`npm run preview`（`PREVIEW=1`）→ `_preview/`；本地 `python3 -m http.server -d _preview 8080` 打开 `/preview.html`。正常 `npm run build` 不包含预览页。
 - **资产**：`assets/institutions/` 的 crest 38,140 B、SAI 21,281 B、lockup 72,860 B；`aicc-mark.png` 不入站。
-- **检查已通过**：`npm run check`（5 页：新首页/中心/动态/合作与联系 + 旧 404；47 条链接；对比度 25 组；字号 77 条）与预览页 `html-validate` / `check-fonts --site _preview`（6 页/62 条）；正常字体 88,608 B、预览页字体 89,328 B。页面级视觉 QA、Lighthouse、OG 由页面验收覆盖。
+- **检查已通过**：`npm run check`（5 页/53 条链接；对比度 25 组；字号 78 条；`check:seo`：4 页 + 404、sitemap 4 URL、OG 1200×630、Organization JSON-LD）与预览页 `html-validate` / `check-fonts --site _preview`（6 页/69 条）；正常字体 88,828 B、预览页字体 89,548 B。最终视觉 QA / Lighthouse 由后续视觉 QA 覆盖。
 - **部署回路**：未改 tag → GHCR → compose/digest → timer/rollback；未改 `build-image.yml`、compose、DNS/网关。站点未部署。
 - **原型分支**：`prototype/site-v1` 是 throwaway，不合并；`prototype/v1/final.html` 只作视觉来源。
 
@@ -212,4 +212,4 @@
 
 ## 12. Out of scope（v1）
 
-英文页、深色模式、CMS、搜索、分析、cookie banner、照片/视频、WebGL、客户端框架、logo 重画、品牌手册、DNS/网关与公网发布。剩余页面级组合（404、每页 SEO/OG/sitemap、最终视觉 QA）不在本文范围；它们必须复用本契约，不另起视觉系统。
+英文页、深色模式、CMS、搜索、分析、cookie banner、照片/视频、WebGL、客户端框架、logo 重画、品牌手册、DNS/网关与公网发布。最终视觉 QA 不在本文范围；它必须复用本契约，不另起视觉系统。
