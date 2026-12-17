@@ -14,7 +14,7 @@ AICC 站点与 API（monorepo）。P1 只有 `web/`；`api/` 在 P2。
 | `web/_site/` | 构建产物（不提交） |
 | `api/` | P2 的模块化单体 API |
 
-设计系统与 8 个基础组件在 `DESIGN.md`、`web/assets/site.css`、`web/src/_includes/components/`；现有 5 页仍用旧版 `assets/style.css`，迁移页用 `site-base.njk` + `assets/site.css`，两套样式不要同页加载。
+设计系统与 8 个基础组件在 `DESIGN.md`、`web/assets/site.css`、`web/src/_includes/components/`；首页已切到新设计，其余 4 页仍用旧版 `assets/style.css`，迁移页用 `site-base.njk` + `assets/site.css`，两套样式不要同页加载。
 
 ## 构建与发布
 
