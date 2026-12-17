@@ -65,8 +65,8 @@
   --fs-brand-cn:clamp(13px,1.05vw,15px);
   --fs-hero-sub:clamp(17px,1.55vw,22px);
   --fs-footer-mark:clamp(30px,3.2vw,44px);
-  --fs-kicker:clamp(11px,.85vw,12px);
-  --fs-label:11px;
+  --fs-kicker:clamp(12px,.9vw,13px);
+  --fs-label:12px;
   --fs-meta:12px;
   --fs-small:13px;
   --fs-14:14px;
