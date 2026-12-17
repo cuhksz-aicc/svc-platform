@@ -1,22 +1,60 @@
 ---
-layout: base.njk
-permalink: "contact.html"
-title: "合作与联系 · AICC"
-description: "联系香港中文大学（深圳）人工智能学院产学研中心（AICC）。"
+layout: site-base.njk
+permalink: "/contact.html"
+title: "合作与联系 · 香港中文大学（深圳）人工智能学院"
+description: "联系香港中文大学（深圳）人工智能学院产学研中心（AICC）：项目共建、联合研究、课程合作。"
 ---
-    <h1>合作与联系</h1>
-    <p class="lead">企业合作、项目共建、来访交流，欢迎联系。</p>
-
-    <h2>邮箱</h2>
-    <p><a href="mailto:marcuschan@cuhk.edu.cn">marcuschan@cuhk.edu.cn</a></p>
-
-    <h2>地址</h2>
-    <p>香港中文大学（深圳）<br>广东省深圳市龙岗区</p>
-
-    <h2>合作方向</h2>
-    <ul>
-      <li>联合研究与技术攻关</li>
-      <li>项目共建与成果转化</li>
-      <li>学生实践与联合培养</li>
-      <li>活动、宣讲与来访交流</li>
-    </ul>
+{% set pageHead = {
+  "title": "合作与联系",
+  "leadLines": ["项目共建、联合研究、课程合作，欢迎联系。"]
+} %}
+{% include "components/page-head.njk" %}
+<section class="sec coop" aria-labelledby="coop-title">
+  <div class="grid">
+    <div class="rule" data-reveal aria-hidden="true"></div>
+    <div class="rail" data-reveal>
+      <span class="n lat" lang="en">{{ site.cooperation.number }}</span>
+      <span class="t">{{ site.cooperation.label }}</span>
+    </div>
+    <div class="body">
+      <h2 id="coop-title" data-reveal>{{ site.cooperation.title }}</h2>
+      <div class="coop-grid">
+{% for item in site.cooperation.items %}
+        <div class="coop-item" data-reveal>
+          <span class="idx lat" lang="en">{{ item.num }}</span>
+          <h3>{{ item.title }}</h3>
+          <p>{{ item.text }}</p>
+        </div>
+{% endfor %}
+      </div>
+    </div>
+  </div>
+</section>
+<section class="sec contact" aria-labelledby="contact-title">
+  <div class="grid">
+    <div class="rule" data-reveal aria-hidden="true"></div>
+    <div class="rail" data-reveal>
+      <span class="n lat" lang="en">02</span>
+      <span class="t">{{ site.contact.label }}</span>
+    </div>
+    <div class="body">
+      <h2 id="contact-title" data-reveal>联系中心</h2>
+      <div class="contact-block">
+        <span class="h">中心邮箱</span>
+        <a class="contact-mail" href="mailto:{{ site.contact.email }}" lang="en">{{ site.contact.email }}</a>
+      </div>
+      <div class="contact-block">
+        <span class="h">地址</span>
+        <p class="contact-address">{% for line in site.contact.addressLines %}{{ line }}{% if not loop.last %}<br>{% endif %}{% endfor %}</p>
+      </div>
+      <div class="contact-block">
+        <span class="h">{{ site.footer.linksLabel }}</span>
+        <div class="contact-links">
+{% for link in site.externalLinks %}
+          <a href="{{ link.href }}" target="_blank" rel="noopener"{% if link.lang %} lang="{{ link.lang }}"{% endif %}>{{ link.label }}<span aria-hidden="true"> ↗</span><span class="sr">（在新窗口打开）</span></a>{% if not loop.last %}<br>{% endif %}
+{% endfor %}
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

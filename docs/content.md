@@ -18,7 +18,9 @@
 | 共享样式 | `web/assets/style.css` |
 | 新设计样式 | `web/assets/site.css`、`DESIGN.md` |
 
-`site.json` 是已确认文案的共享来源；首页、中心页、动态页已从它取内容，其余旧版页面仍保留模板内文案，迁移后按页面模板使用同一份数据。设计决定先改 `DESIGN.md` / `site.css`，不要在页面里另起颜色、字号、线宽或动效。管理团队在 `site.team.items`，该对象的 `number`/`label`/`title` 也在这里维护。新闻条目是 `web/src/news/*.md`；首页、动态页和组件预览都读同一集合，`site.news.first` 已移除。
+`site.json` 是已确认文案的共享来源；首页、中心页、动态页、合作与联系页已从它取内容，仅 404 旧版页面仍保留模板内文案，迁移后按页面模板使用同一份数据。设计决定先改 `DESIGN.md` / `site.css`，不要在页面里另起颜色、字号、线宽或动效。管理团队在 `site.team.items`，合作三条在 `site.cooperation.items`（另带 `number`/`label`/`title`）；新闻条目是 `web/src/news/*.md`；首页、动态页和组件预览都读同一集合，`site.news.first` 已移除。
+
+合作与联系页不发个人邮箱、电话或照片；中心邮箱/完整地址在 `site.contact`，三个官方外链在 `site.externalLinks`。
 
 ## 加一条新闻
 
