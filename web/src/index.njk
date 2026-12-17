@@ -6,7 +6,8 @@ description: "连接产业、社会与课堂，让真实问题成为学生的课
 preloadItalic: true
 ---
 {% include "components/hero.njk" %}
-{% set latest = collections.news | last %}
+{% set newsCollection = collections.news or [] %}
+{% set latest = newsCollection | last %}
 {% if latest %}
 {% set newsItem = {
   "dateHtml": latest.data.dateHtml or latest.data.displayDate,
@@ -16,4 +17,17 @@ preloadItalic: true
   "href": "/news.html"
 } %}
 {% include "components/news-band.njk" %}
+{% else %}
+<section class="sec news" aria-labelledby="news-label">
+  <div class="grid">
+    <div class="rule" data-reveal aria-hidden="true"></div>
+    <div class="rail" data-reveal>
+      <span class="n lat" lang="en">{{ site.news.number }}</span>
+      <span class="t" id="news-label">{{ site.news.label }}</span>
+    </div>
+    <div class="body" data-reveal>
+      <p class="news-empty">动态即将发布</p>
+    </div>
+  </div>
+</section>
 {% endif %}

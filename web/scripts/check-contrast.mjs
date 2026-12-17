@@ -57,6 +57,7 @@ const pairs = [
   ["do body", ink, paper, 0.86],
   ["team role", navy, paper, 0.82],
   ["news note", ink, cream, 0.72],
+  ["news more", ink, paper, 0.72],
   ["footer heading", paper, navy, 0.55],
   ["footer English", paper, navy, 0.6],
   ["footer institution", paper, navy, 0.6],
