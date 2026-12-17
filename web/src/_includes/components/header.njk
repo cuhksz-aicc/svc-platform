@@ -1,0 +1,12 @@
+<header class="masthead grid">
+  <a class="brand" href="/" aria-label="产学研中心首页">
+    <span class="lat" lang="en">{{ site.shortName }}</span>
+    <span class="cn">{{ site.name }}</span>
+  </a>
+  <span class="inst">{{ site.institution }}</span>
+  <nav class="mainnav" aria-label="主导航">
+{% for item in site.nav %}
+    <a href="{{ item.href }}"{% if page.url == item.href %} aria-current="page"{% endif %}>{{ item.label }}</a>
+{% endfor %}
+  </nav>
+</header>

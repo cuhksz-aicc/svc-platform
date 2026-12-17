@@ -1,0 +1,38 @@
+<section class="sec do" aria-labelledby="do-title">
+  <div class="grid">
+    <div class="rule" data-reveal aria-hidden="true"></div>
+    <div class="rail" data-reveal>
+      <span class="n lat" lang="en">{{ site.businesses.number }}</span>
+      <span class="t">{{ site.businesses.label }}</span>
+    </div>
+    <div class="body">
+      <h2 id="do-title" data-reveal>{{ site.businesses.title }}</h2>
+    </div>
+    <div class="wb" data-reveal aria-hidden="true">
+      <svg viewBox="0 0 1000 135" role="none" focusable="false">
+        <path class="wb-track" d="M 0 120.59 A 3000 885 -6.31 0 1 1000 25.35"/>
+        <path class="wb-accent" style="--d:.40s;--len:210"
+              d="M 377.26 63.72 A 3000 885 -6.31 0 1 584.84 44.41"/>
+        <line class="wb-plumb" x1="169.68" y1="91.04" x2="169.68" y2="135.5" style="--d:.18s;--len:45"/>
+        <line class="wb-plumb" x1="377.26" y1="63.72" x2="377.26" y2="135.5" style="--d:.29s;--len:73"/>
+        <line class="wb-plumb" x1="584.84" y1="44.41" x2="584.84" y2="135.5" style="--d:.40s;--len:92"/>
+        <line class="wb-plumb" x1="792.42" y1="31.89" x2="792.42" y2="135.5" style="--d:.51s;--len:105"/>
+        <circle class="wb-node" cx="169.68" cy="91.04" r="3.45" style="--d:.18s"/>
+        <circle class="wb-node" cx="377.26" cy="63.72" r="3.45" style="--d:.29s"/>
+        <circle class="wb-node" cx="584.84" cy="44.41" r="3.45" style="--d:.40s"/>
+        <circle class="wb-node" cx="792.42" cy="31.89" r="3.45" style="--d:.51s"/>
+      </svg>
+    </div>
+    <div class="body">
+      <div class="do-grid">
+{% for item in site.businesses.items %}
+        <article class="do-item" data-reveal>
+          <span class="idx lat" lang="en">{{ item.num }}</span>
+          <h3>{{ item.title }}</h3>
+          <p>{{ item.text | safe }}</p>
+        </article>
+{% endfor %}
+      </div>
+    </div>
+  </div>
+</section>
