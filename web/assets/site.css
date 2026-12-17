@@ -424,6 +424,55 @@ h1 .h1-lat{
   letter-spacing:.2em;color:var(--navy);opacity:.82;
 }
 
+/* ---------- 合作与联系（页面级） ---------- */
+.coop,.contact{padding-bottom:var(--space-fluid-14)}
+.coop h2,.contact h2{
+  font-family:var(--serif);font-weight:500;
+  font-size:var(--fs-h2);line-height:1.2;letter-spacing:-.01em;
+  color:var(--navy);margin-bottom:var(--space-fluid-15);
+}
+.coop-grid{
+  display:grid;grid-template-columns:repeat(3,1fr);
+  border-top:var(--line-w-1) solid var(--navy);
+}
+.coop-item{padding:var(--space-30px) var(--space-22px) 0 0}
+.coop-item + .coop-item{border-left:var(--line-w-1) solid var(--line);padding-left:var(--space-fluid-16)}
+.coop-item .idx{
+  font-family:var(--lat);font-size:var(--fs-label);letter-spacing:.08em;
+  color:var(--navy);opacity:.72;
+}
+.coop-item h3{
+  margin-top:var(--space-10px);font-family:var(--serif);font-weight:500;
+  font-size:var(--fs-h3);line-height:1.35;color:var(--navy);
+  letter-spacing:.005em;
+}
+.coop-item p{
+  margin-top:var(--space-14px);font-size:var(--fs-body-sm);line-height:1.9;
+  color:var(--ink);opacity:.86;max-width:17em;
+}
+.contact-block + .contact-block{margin-top:var(--space-fluid-9)}
+.contact .h{
+  display:block;margin-bottom:var(--space-14px);font-size:var(--fs-label);
+  letter-spacing:.22em;color:var(--navy);opacity:.72;
+}
+.contact-mail{
+  display:inline-block;padding-bottom:var(--space-2px);
+  border-bottom:var(--line-w-1) solid var(--navy);
+  font-family:var(--lat);font-size:var(--fs-h3);line-height:1.3;
+  color:var(--navy);overflow-wrap:anywhere;
+}
+.contact-mail:hover,.contact-mail:focus-visible{border-color:var(--orange)}
+.contact-address{margin:0;font-size:var(--fs-body);line-height:1.75;color:var(--ink)}
+.contact-links{font-size:var(--fs-meta);line-height:2.1}
+.contact-links a{display:inline-block;position:relative;padding-bottom:var(--space-1px)}
+.contact-links a::after{
+  content:"";position:absolute;left:0;right:0;bottom:var(--space-neg1px);
+  height:var(--line-w-1);background:var(--orange);
+  transform:scaleX(0);transform-origin:left;
+  transition:transform var(--time-400ms) var(--ease);
+}
+.contact-links a:hover::after,.contact-links a:focus-visible::after{transform:scaleX(1)}
+
 /* =========================================================================
    03 动态 — 乙的横条，落在唯一的校徽米白面上
    ========================================================================= */
@@ -620,6 +669,11 @@ h1 .h1-lat{
   .team-grid{grid-template-columns:1fr}
   .team-member{padding:var(--space-5) 0 var(--space-26px)}
   .team-member + .team-member{border-left:0;border-top:var(--line-w-1) solid var(--line-soft);padding-left:0}
+  .coop-grid{grid-template-columns:1fr}
+  .coop-item,.coop-item + .coop-item{padding:var(--space-5) 0 var(--space-26px);border-left:0;padding-left:0}
+  .coop-item:first-child{border-top:0}
+  .coop-item + .coop-item{border-top:var(--line-w-1) solid var(--line-soft)}
+  .coop-item p{max-width:none}
   .news-band{padding:var(--space-20px) 0 var(--space-22px)}
   .news-bar{grid-template-columns:1fr auto;row-gap:var(--space-2);column-gap:var(--space-4)}
   .news-when{grid-column:1;grid-row:1}
