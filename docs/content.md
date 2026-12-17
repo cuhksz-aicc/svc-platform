@@ -1,37 +1,42 @@
 # 内容维护
 
-站点是静态 HTML，没有 CMS。改内容 = 改 `web/` 下的文件 + 走 PR。
+站点是 11ty 静态站，没有 CMS。改内容 = 改 `web/src/` 下的模板或新闻 Markdown + 走 PR。
 
 ## 文件
 
 | 页面 | 文件 |
 | --- | --- |
-| 首页 | `web/index.html` |
-| 关于 | `web/about.html` |
-| 新闻 | `web/news.html` |
-| 联系 | `web/contact.html` |
-| 404 | `web/404.html` |
+| 首页 | `web/src/index.njk` |
+| 关于 | `web/src/about.njk` |
+| 新闻 | `web/src/news.njk` |
+| 联系 | `web/src/contact.njk` |
+| 404 | `web/src/404.njk` |
+| 共享布局/局部 | `web/src/_includes/` |
+| 新闻条目 | `web/src/news/*.md` |
 | 共享样式 | `web/assets/style.css` |
 
 ## 加一条新闻
 
-1. 复制 `web/news.html` 里的 `<article class="card">…</article>`。
-2. 改日期、标题、正文。
-3. 在 `web/index.html` 的“最新动态”同步一条。
-4. 更新 `web/sitemap.xml` 的 `lastmod`（如果加了新页面）。
+1. 在 `web/src/news/` 新建 `<slug>.md`。
+2. 写 front matter：`title`、`date`（排序用）、`summary`、`displayDate`（页面显示）、`category`；加 `tags: news` 与 `permalink: false`。
+3. 正文写 2–3 句。首页“最新动态”和 `/news.html` 会自动读取，不需要改模板。
+4. 新增页面时才需要更新 `web/sitemap.xml` 的 `lastmod`；当前 sitemap 仍是静态 4 条。
 
 ## 本地预览
 
 ```bash
-python3 -m http.server -d web 8080
+cd web
+npm ci
+npm run build
+python3 -m http.server -d _site 8080
 # http://localhost:8080/
 ```
 
 ## 发布
 
-1. PR → CI `build` 通过 → merge 到 `main`。
+1. PR → CI `build`（Docker 内的 Node 22 构建 + HTML/站内链接检查）通过 → merge 到 `main`。
 2. 打 tag `vX.Y.Z`。
-3. 在 `ops-infra/compose.yaml` 把 `image:` 改成新 digest（或等 Renovate/手工）。
+3. 在 `ops-infra/compose.yaml` 把 `image:` 改成新 digest（手工更新）。
 4. 主机下一次 timer 自动应用。
 
 内容改动也要出镜像，因为静态文件烤在镜像里。
@@ -39,7 +44,7 @@ python3 -m http.server -d web 8080
 ## 规则
 
 - 机构名按 `org-internal/GLOSSARY.md`：`Center for Academia-Industry Innovation and Collaboration (AICC)` / 产学研中心。
-- 品牌素材未授权前，不要用校徽/标识；用文字或自有图形。
+- 品牌素材已获授权（2026-12-13）；按 ADR-0004 的层级使用；不得使用 AICC 原图的错误英文副标题；校徽不放页脚小尺寸。
 - 不放个人信息、未授权图片、内部链接、token。
 - 中文为主；英文页 P2 再补。
 - 新闻只写已确认的事实；不确定的用“将陆续发布”，不要编日期/合作方。
