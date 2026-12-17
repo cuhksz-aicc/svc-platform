@@ -18,7 +18,7 @@
 | 共享样式 | `web/assets/style.css` |
 | 新设计样式 | `web/assets/site.css`、`DESIGN.md` |
 
-`site.json` 是已确认文案的共享来源；首页已从它取内容，其余旧版页面仍保留模板内文案，迁移后按页面模板使用同一份数据。设计决定先改 `DESIGN.md` / `site.css`，不要在页面里另起颜色、字号、线宽或动效。
+`site.json` 是已确认文案的共享来源；首页与中心页已从它取内容，其余旧版页面仍保留模板内文案，迁移后按页面模板使用同一份数据。设计决定先改 `DESIGN.md` / `site.css`，不要在页面里另起颜色、字号、线宽或动效。管理团队在 `site.team.items`，该对象的 `number`/`label`/`title` 也在这里维护。
 
 ## 加一条新闻
 
