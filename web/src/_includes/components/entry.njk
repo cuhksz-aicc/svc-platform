@@ -1,0 +1,10 @@
+<a class="entry" href="{{ entry.href }}">
+  <span class="entry-meta">
+    <span class="num lat" lang="en">{{ entry.num }}</span>
+    <span class="role">{{ entry.role }}</span>
+  </span>
+  <span class="entry-line">{{ entry.lineHtml | safe }}</span>
+  <svg class="entry-arrow" viewBox="0 0 26 12" fill="none" aria-hidden="true">
+    <path d="M0 6h24M19 1l5 5-5 5" stroke="currentColor" stroke-width="1"/>
+  </svg>
+</a>

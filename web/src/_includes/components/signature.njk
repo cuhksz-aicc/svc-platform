@@ -1,0 +1,30 @@
+<section class="sec inst" aria-labelledby="inst-label">
+  <div class="grid">
+    <div class="ridge" aria-hidden="true">
+      <svg viewBox="0 0 1440 72" preserveAspectRatio="none" focusable="false">
+        <path class="ridge-line" vector-effect="non-scaling-stroke"
+              d="M0,65 L240,65 L400,44 L470,54 L600,14 L760,52 L850,38 L960,65 L1440,65"/>
+        <path class="ridge-mark" vector-effect="non-scaling-stroke"
+              d="M470,54 L600,14"/>
+      </svg>
+    </div>
+    <div class="rail" data-reveal>
+      <span class="n lat" lang="en">{{ site.signature.number }}</span>
+      <span class="t" id="inst-label">{{ site.signature.label }}</span>
+    </div>
+    <div class="body" data-reveal>
+      <div class="inst-grid">
+{% for item in site.signature.items %}
+        <div class="inst-cell">
+          <div class="logo-well">
+            <img class="{{ item.className }}" src="{{ item.src }}" alt="{{ item.alt }}"
+                 width="{{ item.width }}" height="{{ item.height }}" loading="lazy" decoding="async">
+          </div>
+          <p class="inst-name">{{ item.name }}</p>
+          <span class="inst-en" lang="en">{{ item.en }}</span>
+        </div>
+{% endfor %}
+      </div>
+    </div>
+  </div>
+</section>

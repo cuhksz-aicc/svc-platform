@@ -1,0 +1,13 @@
+---
+layout: site-base.njk
+permalink: "preview.html"
+title: "AICC components"
+description: "Internal component preview"
+preloadItalic: true
+---
+{% include "components/hero.njk" %}
+{% include "components/fact-strip.njk" %}
+{% include "components/node-orbit.njk" %}
+{% set newsItem = site.news.first %}
+{% include "components/news-band.njk" %}
+{% include "components/signature.njk" %}

@@ -8,14 +8,19 @@
     "node": ">=22"
   },
   "scripts": {
-    "build": "eleventy",
-    "dev": "eleventy --serve",
+    "build": "eleventy && node scripts/subset-fonts.mjs --site _site",
+    "dev": "npm run build && eleventy --serve",
+    "preview": "node scripts/preview.mjs",
     "check:html": "html-validate \"_site/**/*.html\"",
     "check:links": "node scripts/check-links.mjs",
-    "check": "npm run check:html && npm run check:links"
+    "check:fonts": "node scripts/check-fonts.mjs",
+    "check:contrast": "node scripts/check-contrast.mjs",
+    "check:type": "node scripts/check-type.mjs",
+    "check": "npm run check:html && npm run check:links && npm run check:fonts && npm run check:contrast && npm run check:type"
   },
   "devDependencies": {
     "@11ty/eleventy": "^3.1.8",
-    "html-validate": "^11.29.0"
+    "html-validate": "^11.29.0",
+    "subset-font": "^2.10.0"
   }
 }

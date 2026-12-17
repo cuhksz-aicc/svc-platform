@@ -12,8 +12,13 @@
 | 联系 | `web/src/contact.njk` |
 | 404 | `web/src/404.njk` |
 | 共享布局/局部 | `web/src/_includes/` |
+| 新设计布局/组件 | `web/src/_includes/site-base.njk`、`web/src/_includes/components/` |
+| 共享内容 | `web/src/_data/site.json` |
 | 新闻条目 | `web/src/news/*.md` |
 | 共享样式 | `web/assets/style.css` |
+| 新设计样式 | `web/assets/site.css`、`DESIGN.md` |
+
+`site.json` 是已确认文案的共享来源；新设计页面从它取内容，旧版页面仍保留模板内文案，迁移后按页面模板使用同一份数据。设计决定先改 `DESIGN.md` / `site.css`，不要在页面里另起颜色、字号、线宽或动效。
 
 ## 加一条新闻
 
@@ -32,9 +37,11 @@ python3 -m http.server -d _site 8080
 # http://localhost:8080/
 ```
 
+组件预览：`cd web && npm run preview`，然后 `python3 -m http.server -d _preview 8080` 打开 `/preview.html`；不发布。
+
 ## 发布
 
-1. PR → CI `build`（Docker 内的 Node 22 构建 + HTML/站内链接检查）通过 → merge 到 `main`。
+1. PR → CI `build`（Docker 内的 Node 22 构建 + HTML/站内链接/字体/对比度/字号检查）通过 → merge 到 `main`。
 2. 打 tag `vX.Y.Z`。
 3. 在 `ops-infra/compose.yaml` 把 `image:` 改成新 digest（手工更新）。
 4. 主机下一次 timer 自动应用。
@@ -45,6 +52,7 @@ python3 -m http.server -d _site 8080
 
 - 机构名按 `org-internal/GLOSSARY.md`：`Center for Academia-Industry Innovation and Collaboration (AICC)` / 产学研中心。
 - 品牌素材已获授权（2026-12-13）；按 ADR-0004 的层级使用；不得使用 AICC 原图的错误英文副标题；校徽不放页脚小尺寸。
+- 设计先读 `DESIGN.md`；用 `web/assets/site.css` 的 token/组件；不引新颜色、字号、线宽或动效；`npm run preview` 可看 8 个基础组件。
 - 不放个人信息、未授权图片、内部链接、token。
 - 中文为主；英文页 P2 再补。
 - 新闻只写已确认的事实；不确定的用“将陆续发布”，不要编日期/合作方。

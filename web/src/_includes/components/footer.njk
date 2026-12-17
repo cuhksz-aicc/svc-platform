@@ -1,0 +1,25 @@
+<footer class="footer">
+  <div class="grid">
+    <div class="foot-brand">
+      <span class="mark lat" lang="en">{{ site.shortName }}</span>
+      <span class="cn">{{ site.name }}</span>
+      <span class="en" lang="en">{{ site.englishName }}</span>
+      <span class="inst-cn">{{ site.institution }}</span>
+    </div>
+    <div class="foot-contact">
+      <span class="h">{{ site.contact.label }}</span>
+      <a href="mailto:{{ site.contact.email }}" lang="en">{{ site.contact.email }}</a><br>
+{% for line in site.contact.addressLines %}{{ line }}{% if not loop.last %}<br>{% endif %}{% endfor %}
+    </div>
+    <div class="foot-links">
+      <span class="h">{{ site.footer.linksLabel }}</span>
+{% for link in site.externalLinks %}
+      <a href="{{ link.href }}" target="_blank" rel="noopener"{% if link.lang %} lang="{{ link.lang }}"{% endif %}>{{ link.label }}<span aria-hidden="true"> ↗</span><span class="sr">（在新窗口打开）</span></a>{% if not loop.last %}<br>{% endif %}
+{% endfor %}
+    </div>
+    <div class="foot-bottom">
+      <span>{{ site.footer.copyright }}</span>
+      <span>{{ site.footer.bottomLabel }}</span>
+    </div>
+  </div>
+</footer>

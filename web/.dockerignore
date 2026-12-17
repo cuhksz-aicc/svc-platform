@@ -3,3 +3,5 @@ Dockerfile
 README.md
 node_modules
 _site
+.cache
+_preview

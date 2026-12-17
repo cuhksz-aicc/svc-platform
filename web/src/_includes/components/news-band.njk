@@ -1,0 +1,22 @@
+<section class="sec news" aria-labelledby="news-title">
+  <div class="news-band">
+    <div class="grid">
+      <div class="rail" data-reveal>
+        <span class="n lat" lang="en">{{ site.news.number }}</span>
+        <span class="t">{{ site.news.label }}</span>
+      </div>
+      <div class="body">
+        <a class="news-bar" href="{{ newsItem.href }}" data-reveal>
+          <span class="news-when">{{ newsItem.dateHtml | safe }}<br>{{ newsItem.location }}</span>
+          <span class="news-main">
+            <span class="news-title" id="news-title">{{ newsItem.titleHtml | safe }}</span>
+{% if newsItem.note %}<span class="news-note">{{ newsItem.note }}</span>{% endif %}
+          </span>
+          <svg class="news-go" viewBox="0 0 30 14" fill="none" aria-hidden="true">
+            <path d="M0 7h27M21 1l6 6-6 6" stroke="currentColor" stroke-width="1"/>
+          </svg>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>

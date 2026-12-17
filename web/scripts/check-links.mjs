@@ -1,9 +1,27 @@
 import fs from "node:fs";
 import path from "node:path";
 
-const siteDir = path.resolve("_site");
+const args = process.argv.slice(2);
+const siteIndex = args.indexOf("--site");
+const siteDir = path.resolve(siteIndex >= 0 && args[siteIndex + 1] ? args[siteIndex + 1] : "_site");
+const allowPreview = args.includes("--allow-preview");
 const expectedPages = ["index.html", "about.html", "news.html", "contact.html", "404.html"];
-const expectedStatic = ["robots.txt", "sitemap.xml", "favicon.svg", "assets/style.css"];
+if (allowPreview) expectedPages.push("preview.html");
+const expectedStatic = [
+  "robots.txt",
+  "sitemap.xml",
+  "favicon.svg",
+  "assets/style.css",
+  "assets/site.css",
+  "assets/institutions/crest.png",
+  "assets/institutions/sai.png",
+  "assets/institutions/aicc-lockup.png",
+  "assets/fonts/noto-serif-sc-500.woff2",
+  "assets/fonts/newsreader-var.woff2",
+  "assets/fonts/newsreader-italic.woff2",
+  "assets/fonts/OFL-NotoSerifSC.txt",
+  "assets/fonts/OFL-Newsreader.txt",
+];
 
 if (!fs.existsSync(siteDir)) {
   console.error("_site 不存在：请先运行 npm run build。");

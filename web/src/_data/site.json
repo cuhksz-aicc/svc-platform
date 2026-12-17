@@ -1,0 +1,125 @@
+{
+  "title": "产学研中心 · 香港中文大学（深圳）人工智能学院",
+  "name": "产学研中心",
+  "shortName": "AICC",
+  "englishName": "Center for Academia-Industry Innovation and Collaboration (AICC)",
+  "institution": "香港中文大学（深圳）人工智能学院",
+  "institutionEn": "School of Artificial Intelligence, The Chinese University of Hong Kong, Shenzhen",
+  "nav": [
+    { "label": "中心", "href": "/about.html" },
+    { "label": "动态", "href": "/news.html" },
+    { "label": "合作与联系", "href": "/contact.html" }
+  ],
+  "hero": {
+    "h1Lines": [
+      { "lead": "探索", "latin": "AI", "tail": "时代" },
+      { "text": "人才培养的" },
+      { "text": "新模式" }
+    ],
+    "sublineLines": ["连接产业、社会与课堂，", "让真实问题成为学生的课题。"],
+    "entries": [
+      {
+        "num": "01",
+        "role": "产业合作",
+        "lineHtml": "项目共建、<br>联合研究、课程合作。",
+        "href": "/contact.html"
+      },
+      {
+        "num": "02",
+        "role": "学生培养",
+        "lineHtml": "<span lang=\"en\">AI</span>探索与实战、<br class=\"br-wide\">毕业设计、<br class=\"br-m\"><span lang=\"en\">TIDE</span>、<span lang=\"en\">IUIN</span>。",
+        "href": "/about.html"
+      }
+    ]
+  },
+  "facts": {
+    "number": "01",
+    "label": "课程代码",
+    "items": ["AIE1901–1904", "AIE3901–3902", "AIE4901–4902"]
+  },
+  "businesses": {
+    "number": "02",
+    "label": "中心",
+    "title": "我们做什么",
+    "items": [
+      { "num": "01", "title": "连接真实世界", "text": "把企业与社会中的真实问题带进校园。" },
+      {
+        "num": "02",
+        "title": "建设实践教育体系",
+        "text": "AIE1901–1904、AIE3901–3902、AIE4901–4902。"
+      },
+      { "num": "03", "title": "支持学生社区", "text": "<span lang=\"en\">TIDE Club</span> 与学生社区。" },
+      {
+        "num": "04",
+        "title": "连接产学研资源",
+        "text": "教师、学生、企业、科研机构；项目走向科研、开源、专利与创业。"
+      }
+    ]
+  },
+  "team": [
+    { "name": "黄建华", "role": "教授 · 主任" },
+    { "name": "陈子颂", "role": "教授 · 副主任" }
+  ],
+  "news": {
+    "number": "03",
+    "label": "动态",
+    "first": {
+      "dateHtml": "<span class=\"lat\" lang=\"en\">2027</span> 年 1 月",
+      "location": "深圳中学",
+      "titleHtml": "<span class=\"lat\" lang=\"en\">AICC</span> 首场对外宣讲",
+      "note": "具体日期与主题另行公布",
+      "href": "/news.html"
+    }
+  },
+  "signature": {
+    "number": "04",
+    "label": "机构署名",
+    "items": [
+      {
+        "name": "香港中文大学（深圳）",
+        "en": "The Chinese University of Hong Kong, Shenzhen",
+        "src": "/assets/institutions/crest.png",
+        "alt": "香港中文大学（深圳）校徽",
+        "width": 128,
+        "height": 102,
+        "className": "logo-crest"
+      },
+      {
+        "name": "人工智能学院",
+        "en": "School of Artificial Intelligence",
+        "src": "/assets/institutions/sai.png",
+        "alt": "香港中文大学（深圳）人工智能学院标识",
+        "width": 132,
+        "height": 103,
+        "className": "logo-sai"
+      },
+      {
+        "name": "产学研中心",
+        "en": "Center for Academia-Industry Innovation and Collaboration (AICC)",
+        "src": "/assets/institutions/aicc-lockup.png",
+        "alt": "产学研中心（AICC）标识",
+        "width": 178,
+        "height": 166,
+        "className": "logo-lockup"
+      }
+    ]
+  },
+  "contact": {
+    "label": "联系",
+    "email": "ciac4sai@cuhk.edu.cn",
+    "addressLines": [
+      "广东省深圳市龙岗区龙翔大道 2001 号",
+      "香港中文大学（深圳）教学楼 A 四层"
+    ]
+  },
+  "externalLinks": [
+    { "label": "学院官网", "href": "https://sai.cuhk.edu.cn/zh-hans/page/80" },
+    { "label": "TIDE Club", "href": "https://tide-club.github.io/project.github.io/", "lang": "en" },
+    { "label": "IUIN", "href": "https://sai.cuhk.edu.cn/page/212", "lang": "en" }
+  ],
+  "footer": {
+    "copyright": "© 2026 香港中文大学（深圳）人工智能学院产学研中心",
+    "linksLabel": "外链",
+    "bottomLabel": "机构署名 · 学院官网"
+  }
+}
