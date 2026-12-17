@@ -1,0 +1,10 @@
+<section class="hero page-head grid" id="top" aria-labelledby="page-title">
+  <p class="kicker"><span class="node" aria-hidden="true"></span><span class="kick-txt" lang="en">{{ site.englishName }}</span></p>
+  <h1 id="page-title"><span class="line">{{ pageHead.title }}</span></h1>
+{% if pageHead.leadLines %}
+  <p class="hero-sub">
+    <span class="rule" aria-hidden="true"></span>
+    {{ pageHead.leadLines[0] }}<br>{{ pageHead.leadLines[1] }}
+  </p>
+{% endif %}
+</section>

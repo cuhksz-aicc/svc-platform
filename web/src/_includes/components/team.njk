@@ -1,0 +1,20 @@
+<section class="sec team" aria-labelledby="team-title">
+  <div class="grid">
+    <div class="rule" aria-hidden="true"></div>
+    <div class="rail" data-reveal>
+      <span class="n lat" lang="en">{{ site.team.number }}</span>
+      <span class="t">{{ site.team.label }}</span>
+    </div>
+    <div class="body">
+      <h2 id="team-title" data-reveal>{{ site.team.title }}</h2>
+      <div class="team-grid">
+{% for member in site.team.items %}
+        <div class="team-member" data-reveal>
+          <h3>{{ member.name }}</h3>
+          <p class="team-role">{{ member.role }}</p>
+        </div>
+{% endfor %}
+      </div>
+    </div>
+  </div>
+</section>

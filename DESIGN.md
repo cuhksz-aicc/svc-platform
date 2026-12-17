@@ -54,6 +54,7 @@
 | ink on cream-band | 16.49:1 |
 | orange on paper / cream-band | 2.76:1 / 2.52:1（永不做文字） |
 | 标签（kicker / 机构英文 / rail label / 页脚 label 等，含不透明度） | 全部 ≥ 4.5:1 |
+| team role（11px，navy .82） | 9.65:1 |
 | rail 序号（30% → 60%） | 4.64:1 on paper；4.54:1 on cream-band |
 
 标签的不透明度固定在 CSS 中（如 kicker `.78`、rail label `.8`、机构英文 `.72`、页脚 label `.55`）；改色/改透明度必须重跑 `npm run check:contrast`。字号下限 11px 由 `check:type` 检查。
@@ -66,7 +67,7 @@
 - **字体栈**：`--serif: "Noto Serif SC","Newsreader","Songti SC","STSong",serif`；`--lat: "Newsreader",Georgia,"Times New Roman",serif`。
 - **加载**：`font-display: swap`；`site-base.njk` 预加载中文字体与 Newsreader 正体，首页/预览另预加载 Newsreader 斜体（`preloadItalic`）。运行时不请求 Google Fonts。
 - **字体来源/许可**：Google Fonts 仓库固定 commit `731277002495d04cd9790f1ae3eddd88ec55a887`；`scripts/subset-fonts.mjs` 首次构建把完整变量字体取到 `.cache/fonts/`（SHA-256 校验），再用 `subset-font` 只产出子集。OFL 文本在 `web/assets/fonts/OFL-NotoSerifSC.txt` / `OFL-Newsreader.txt`，随站发布。完整字体源不进 git、不进镜像最终层；构建环境首次需要联网。
-- **合计预算**：中文 ≤ 250KB、拉丁 ≤ 80KB、合计 ≤ 300KB；`check:fonts` 检查。当前实测：正常构建 35,140 + 45,236 = 80,376 B；预览页 38,404 + 54,368 = 92,772 B。
+- **合计预算**：中文 ≤ 250KB、拉丁 ≤ 80KB、合计 ≤ 300KB；`check:fonts` 检查。当前实测：正常构建 35,760 + 52,820 = 88,580 B；预览页 36,976 + 54,368 = 91,344 B。
 
 字号 token（`site.css` 为完整列表）：
 
@@ -136,7 +137,12 @@
 | **Signature block** | `components/signature.njk` / `.sec.inst` `.ridge` `.inst-grid` `.inst-cell` `.logo-well` `.logo-*` `.inst-name` `.inst-en` | `site.signature` | 山脊（藏蓝）+ 3 标（校徽 / SAI / AICC lockup）；alt 写全；`loading="lazy"`、`decoding="async"`、固定宽高防 CLS；暖纸 `multiply`；校徽大图位；不含页脚小校徽。 |
 | **Footer** | `components/footer.njk` / `.footer` `.foot-brand` `.foot-contact` `.foot-links` `.foot-bottom` | `site.contact`、`site.externalLinks`、`site.footer` | 满幅藏蓝；AICC + 产学研中心 + 英文全名 + 中文机构名；中心邮箱/地址；外链（学院官网 / TIDE Club / IUIN）新窗口 + `rel="noopener"` + 外部箭头 + `.sr` 新窗口提示；© 2026。 |
 
-页面级但不在 8 个基础组件里的组合：中心页管理团队（用同一 `rail`/`body` 与 `--fs-*`）、动态页 Markdown 列表、合作与联系页 3 条合作、404。它们必须复用本文 token；团队数据在 `site.team`。
+页面级组合（中心页，不在 8 个基础组件内，复用同一 token）：
+
+- **Page head** `components/page-head.njk` / `.hero.page-head`：英文 kicker、单行 H1（`.line`，用 `--fs-h1`）、副线；H1 `id="page-title"`，节 `aria-labelledby`；`.page-head` 只加底部 `--space-34px`；中心页 H1 为「产学研中心」。
+- **Team** `components/team.njk` / `.sec.team` `.team-grid` `.team-member` `.team-role`：rail「03 团队」、h2「管理团队」、两列（≤640 单列）；姓名 `--serif` / `--fs-h3`，职务 `--fs-label` / navy .82；数据 `site.team` = `{number,label,title,items[]}`；不放照片、不放电话。
+
+其余页面级组合（动态页 Markdown 列表、合作与联系页 3 条合作、404）在各自页面复用本文 token。
 
 **预览**：不依赖 CDN 的本地页 `src/preview.njk` 依次渲染 Hero、Fact strip、Node-orbit、News band、Signature；Header/Footer 由 `site-base.njk` 提供。`npm run preview` 输出 `_preview/preview.html`，正常 `npm run build` 不含它；不发布新 URL。
 
@@ -173,12 +179,12 @@
 
 ## 10. Implementation, build & QA
 
-- **11ty**：`web/eleventy.config.js`；新布局 `src/_includes/site-base.njk`；新组件在 `src/_includes/components/`；新样式 `assets/site.css`。首页已使用 `site-base.njk` + `site.css`；其余 4 页仍用旧版 `assets/style.css`，迁移页改用新布局与 `site.css`，两个样式表不要同页加载。
+- **11ty**：`web/eleventy.config.js`；新布局 `src/_includes/site-base.njk`；新组件在 `src/_includes/components/`；新样式 `assets/site.css`。首页与中心页已使用 `site-base.njk` + `site.css`；其余 3 页仍用旧版 `assets/style.css`，迁移页改用新布局与 `site.css`，两个样式表不要同页加载。
 - **构建**：`npm ci && npm run build`（`eleventy` + `scripts/subset-fonts.mjs`）；`npm run check` = HTML 校验 + 站内链接 + 字体预算 + 对比度 + 字号下限。CI 的 `build` 检查在 Dockerfile 的 Node 22 构建阶段跑这些步骤（不另改 `ci.yml`）；最终镜像仍只有 Caddy + `/srv`。
 - **字体**：`subset-fonts.mjs` 扫构建产出的 HTML 可见文本（去 script/style/标签）生成中文/拉丁子集；源字体固定 commit + SHA-256；OFL 文本随站。`check:fonts` 检查 WOFF2 头和大小预算。
 - **预览**：`npm run preview`（`PREVIEW=1`）→ `_preview/`；本地 `python3 -m http.server -d _preview 8080` 打开 `/preview.html`。正常 `npm run build` 不包含预览页。
 - **资产**：`assets/institutions/` 的 crest 38,140 B、SAI 21,281 B、lockup 72,860 B；`aicc-mark.png` 不入站。
-- **检查已通过**：`npm run check`（5 页：新首页 + 旧 4 页）与预览页 `html-validate` / `check-fonts --site _preview`；预览页字体 92,772 B。页面级视觉 QA、Lighthouse、OG 由页面验收覆盖。
+- **检查已通过**：`npm run check`（5 页：新首页 + 新中心页 + 旧 3 页；45 条链接；对比度 23 组；字号 66 条）与预览页 `html-validate` / `check-fonts --site _preview`；正常字体 88,580 B、预览页字体 91,344 B。页面级视觉 QA、Lighthouse、OG 由页面验收覆盖。
 - **部署回路**：未改 tag → GHCR → compose/digest → timer/rollback；未改 `build-image.yml`、compose、DNS/网关。站点未部署。
 - **原型分支**：`prototype/site-v1` 是 throwaway，不合并；`prototype/v1/final.html` 只作视觉来源。
 
@@ -201,4 +207,4 @@
 
 ## 12. Out of scope（v1）
 
-英文页、深色模式、CMS、搜索、分析、cookie banner、照片/视频、WebGL、客户端框架、logo 重画、品牌手册、DNS/网关与公网发布。8 个基础组件之外的页面级组合（中心页管理团队、动态页 Markdown 列表、合作与联系页、404、每页 SEO/OG/sitemap、最终视觉 QA）不在本文范围；它们必须复用本契约，不另起视觉系统。
+英文页、深色模式、CMS、搜索、分析、cookie banner、照片/视频、WebGL、客户端框架、logo 重画、品牌手册、DNS/网关与公网发布。中心页之外的新页面级组合（动态页 Markdown 列表、合作与联系页、404、每页 SEO/OG/sitemap、最终视觉 QA）不在本文范围；它们必须复用本契约，不另起视觉系统。

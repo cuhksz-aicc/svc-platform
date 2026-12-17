@@ -226,6 +226,7 @@ ol,ul{list-style:none}
 
 /* ---------- hero（甲，原样） ---------- */
 .hero{padding-top:var(--space-fluid-4);position:relative}
+.page-head{padding-bottom:var(--space-34px)}
 .kicker{
   grid-column:3/12;
   display:flex;align-items:flex-start;flex-wrap:nowrap;gap:var(--space-3);
@@ -398,6 +399,29 @@ h1 .h1-lat{
 .do-item p{
   margin-top:var(--space-14px);font-size:var(--fs-body-sm);line-height:1.9;color:var(--ink);opacity:.86;
   max-width:17em;
+}
+
+/* ---------- 03 团队（中心页，页面级组合） ---------- */
+.team{padding-bottom:var(--space-fluid-14)}
+.team h2{
+  font-family:var(--serif);font-weight:500;
+  font-size:var(--fs-h2);line-height:1.2;letter-spacing:-.01em;
+  color:var(--navy);margin-bottom:var(--space-fluid-15);
+}
+.team-grid{
+  display:grid;grid-template-columns:repeat(2,1fr);
+  border-top:var(--line-w-1) solid var(--navy);
+}
+.team-member{padding:var(--space-30px) var(--space-22px) 0 0}
+.team-member + .team-member{border-left:var(--line-w-1) solid var(--line);padding-left:var(--space-fluid-16)}
+.team-member h3{
+  margin-top:var(--space-10px);font-family:var(--serif);font-weight:500;
+  font-size:var(--fs-h3);line-height:1.35;color:var(--navy);
+  letter-spacing:.005em;
+}
+.team-role{
+  margin-top:var(--space-14px);font-size:var(--fs-label);
+  letter-spacing:.2em;color:var(--navy);opacity:.82;
 }
 
 /* =========================================================================
@@ -593,6 +617,9 @@ h1 .h1-lat{
   .do-item:first-child{border-top:0}
   .do-item + .do-item{border-top:var(--line-w-1) solid var(--line-soft)}
   .do-item p{max-width:none}
+  .team-grid{grid-template-columns:1fr}
+  .team-member{padding:var(--space-5) 0 var(--space-26px)}
+  .team-member + .team-member{border-left:0;border-top:var(--line-w-1) solid var(--line-soft);padding-left:0}
   .news-band{padding:var(--space-20px) 0 var(--space-22px)}
   .news-bar{grid-template-columns:1fr auto;row-gap:var(--space-2);column-gap:var(--space-4)}
   .news-when{grid-column:1;grid-row:1}
