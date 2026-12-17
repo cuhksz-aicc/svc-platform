@@ -4,7 +4,7 @@
 {% if pageHead.leadLines %}
   <p class="hero-sub">
     <span class="rule" aria-hidden="true"></span>
-    {{ pageHead.leadLines[0] }}<br>{{ pageHead.leadLines[1] }}
+    {% for line in pageHead.leadLines %}{{ line }}{% if not loop.last %}<br>{% endif %}{% endfor %}
   </p>
 {% endif %}
 </section>

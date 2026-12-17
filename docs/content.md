@@ -18,14 +18,14 @@
 | 共享样式 | `web/assets/style.css` |
 | 新设计样式 | `web/assets/site.css`、`DESIGN.md` |
 
-`site.json` 是已确认文案的共享来源；首页与中心页已从它取内容，其余旧版页面仍保留模板内文案，迁移后按页面模板使用同一份数据。设计决定先改 `DESIGN.md` / `site.css`，不要在页面里另起颜色、字号、线宽或动效。管理团队在 `site.team.items`，该对象的 `number`/`label`/`title` 也在这里维护。
+`site.json` 是已确认文案的共享来源；首页、中心页、动态页已从它取内容，其余旧版页面仍保留模板内文案，迁移后按页面模板使用同一份数据。设计决定先改 `DESIGN.md` / `site.css`，不要在页面里另起颜色、字号、线宽或动效。管理团队在 `site.team.items`，该对象的 `number`/`label`/`title` 也在这里维护。新闻条目是 `web/src/news/*.md`；首页、动态页和组件预览都读同一集合，`site.news.first` 已移除。
 
 ## 加一条新闻
 
 1. 在 `web/src/news/` 新建 `<slug>.md`。
-2. 写 front matter：`title`、`date`（排序用）、`summary`、`displayDate`（页面显示）、`category`；加 `tags: news` 与 `permalink: false`。
-   首页新闻横条另可用 `dateHtml`、`location`、`titleHtml`、`note`；缺省时用 `displayDate` / `category` / `title` / `summary`。
-3. 正文写 2–3 句。首页“最新动态”和 `/news.html` 会自动读取，不需要改模板。
+2. 写 front matter：`title`、`date`（排序用）、`summary`、`displayDate`（页面显示）、`category`、`location`；加 `tags: news` 与 `permalink: false`。
+   `titleHtml` / `dateHtml` 可选（拉丁片段包 `class="lat" lang="en"`）；缺省用 `title` / `displayDate`。首页/预览横条显示 `note`（缺省 `summary`），动态页展示 Markdown 正文。
+3. 正文写 2–3 句。首页“最新动态”、`/news.html` 和组件预览会自动读取，不需要改模板；没有新闻时显示「动态即将发布」。
 4. 新增页面时才需要更新 `web/sitemap.xml` 的 `lastmod`；当前 sitemap 仍是静态 4 条。
 
 ## 本地预览

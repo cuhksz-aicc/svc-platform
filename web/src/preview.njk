@@ -8,6 +8,16 @@ preloadItalic: true
 {% include "components/hero.njk" %}
 {% include "components/fact-strip.njk" %}
 {% include "components/node-orbit.njk" %}
-{% set newsItem = site.news.first %}
+{% set newsCollection = collections.news or [] %}
+{% set latest = newsCollection | last %}
+{% if latest %}
+{% set newsItem = {
+  "dateHtml": latest.data.dateHtml or latest.data.displayDate,
+  "location": latest.data.location or latest.data.category,
+  "titleHtml": latest.data.titleHtml or latest.data.title,
+  "note": latest.data.note or latest.data.summary,
+  "href": "/news.html"
+} %}
 {% include "components/news-band.njk" %}
+{% endif %}
 {% include "components/signature.njk" %}

@@ -646,5 +646,19 @@ h1 .h1-lat{
   .js .wb-node{transform:none!important}
 }
 
-.news-body p:first-child{margin-top:0}
-.news-more{margin-top:var(--space-5)}
+.news-post .news{padding-bottom:0}
+.news-post-body{padding-bottom:var(--space-fluid-14)}
+.news-post-body .news-body{
+  max-width:26em;padding-top:var(--space-fluid-6);
+  font-size:var(--fs-body);line-height:1.75;color:var(--ink);
+}
+.news-post-body .news-body p:first-child{margin-top:0}
+.news-post-body .news-body p + p{margin-top:var(--space-4)}
+.news-more{
+  margin-top:var(--space-6);font-size:var(--fs-label);letter-spacing:.06em;
+  color:var(--ink-muted);
+}
+.news-empty{
+  font-family:var(--serif);font-weight:500;font-size:var(--fs-h3);
+  line-height:1.4;color:var(--navy);
+}

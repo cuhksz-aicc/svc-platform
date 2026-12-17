@@ -67,7 +67,7 @@
 - **字体栈**：`--serif: "Noto Serif SC","Newsreader","Songti SC","STSong",serif`；`--lat: "Newsreader",Georgia,"Times New Roman",serif`。
 - **加载**：`font-display: swap`；`site-base.njk` 预加载中文字体与 Newsreader 正体，首页/预览另预加载 Newsreader 斜体（`preloadItalic`）。运行时不请求 Google Fonts。
 - **字体来源/许可**：Google Fonts 仓库固定 commit `731277002495d04cd9790f1ae3eddd88ec55a887`；`scripts/subset-fonts.mjs` 首次构建把完整变量字体取到 `.cache/fonts/`（SHA-256 校验），再用 `subset-font` 只产出子集。OFL 文本在 `web/assets/fonts/OFL-NotoSerifSC.txt` / `OFL-Newsreader.txt`，随站发布。完整字体源不进 git、不进镜像最终层；构建环境首次需要联网。
-- **合计预算**：中文 ≤ 250KB、拉丁 ≤ 80KB、合计 ≤ 300KB；`check:fonts` 检查。当前实测：正常构建 35,760 + 52,820 = 88,580 B；预览页 36,976 + 54,368 = 91,344 B。
+- **合计预算**：中文 ≤ 250KB、拉丁 ≤ 80KB、合计 ≤ 300KB；`check:fonts` 检查。当前实测：正常构建 35,260 + 53,648 = 88,908 B；预览页 35,260 + 54,368 = 89,628 B。
 
 字号 token（`site.css` 为完整列表）：
 
@@ -133,7 +133,7 @@
 | **Entry link** | `components/entry.njk` / `.entry` `.entry-meta` `.entry-line` `.entry-arrow` | `site.hero.entries` | 01/02、角色、短行、箭头；整块可点；`br-wide`/`br-m` 断行；hover/focus 橙色下划线；产业合作 → `/contact.html`，学生培养 → `/about.html`。 |
 | **Fact strip** | `components/fact-strip.njk` / `.sec.facts` `.factband` `.fact` | `site.facts` | 三条课程代码（`lang="en"`）；序号/标签来自 `site.facts`；`aria-labelledby` 指向标签；移动端单列。 |
 | **Node-orbit section** | `components/node-orbit.njk` / `.sec.do` `.wb` `.do-grid` `.do-item` | `site.businesses` | 标题「我们做什么」；四业务；轨道横穿该段、四节点落轨；≤1000 隐藏 `.wb`，改 2×2；`aria-hidden` 轨道；`rail` 序号 + 标签。TIDE 文字带 `lang="en"`。 |
-| **News band** | `components/news-band.njk` / `.sec.news` `.news-band` `.news-bar` `.news-when` `.news-title` `.news-note` `.news-go` | `newsItem`（首页来自 Markdown 集合；预览用 `site.news.first`） | 米白横条、上下藏蓝 1px；左「03 动态」、日期/学校、标题、说明、右箭头；整条链接到 `/news.html`；`aria-labelledby="news-title"`；`href`/`dateHtml`/`location`/`titleHtml`/`note` 由调用页提供。 |
+| **News band** | `components/news-band.njk` / `.sec.news` `.news-band` `.news-bar` `.news-when` `.news-title` `.news-note` `.news-go` | `newsItem`（首页/预览取 Markdown 最新一条；动态页逐条） | 米白横条、上下藏蓝 1px；左「03 动态」、日期/学校、标题、说明、右箭头；整条链接到 `/news.html`（动态页为 `#news-<fileSlug>`）；`aria-labelledby` 指向 `newsItem.id`（缺省 `news-title`）；`showRail:false` 隐藏 rail；`href`/`dateHtml`/`location`/`titleHtml`/`note` 由调用页提供。 |
 | **Signature block** | `components/signature.njk` / `.sec.inst` `.ridge` `.inst-grid` `.inst-cell` `.logo-well` `.logo-*` `.inst-name` `.inst-en` | `site.signature` | 山脊（藏蓝）+ 3 标（校徽 / SAI / AICC lockup）；alt 写全；`loading="lazy"`、`decoding="async"`、固定宽高防 CLS；暖纸 `multiply`；校徽大图位；不含页脚小校徽。 |
 | **Footer** | `components/footer.njk` / `.footer` `.foot-brand` `.foot-contact` `.foot-links` `.foot-bottom` | `site.contact`、`site.externalLinks`、`site.footer` | 满幅藏蓝；AICC + 产学研中心 + 英文全名 + 中文机构名；中心邮箱/地址；外链（学院官网 / TIDE Club / IUIN）新窗口 + `rel="noopener"` + 外部箭头 + `.sr` 新窗口提示；© 2026。 |
 
@@ -142,9 +142,11 @@
 - **Page head** `components/page-head.njk` / `.hero.page-head`：英文 kicker、单行 H1（`.line`，用 `--fs-h1`）、副线；H1 `id="page-title"`，节 `aria-labelledby`；`.page-head` 只加底部 `--space-34px`；中心页 H1 为「产学研中心」。
 - **Team** `components/team.njk` / `.sec.team` `.team-grid` `.team-member` `.team-role`：rail「03 团队」、h2「管理团队」、两列（≤640 单列）；姓名 `--serif` / `--fs-h3`，职务 `--fs-label` / navy .82；数据 `site.team` = `{number,label,title,items[]}`；不放照片、不放电话。
 
-其余页面级组合（动态页 Markdown 列表、合作与联系页 3 条合作、404）在各自页面复用本文 token。
+- **News page** `src/news.njk`：page head「动态」+ 对 Markdown 集合按日期倒序的 News band 列表；每个 band 以唯一 `newsItem.id`、`showRail:false`、`href:"#news-<fileSlug>"` 传入，标题下接 `.news-post-body` 的 Markdown 正文 `.news-body`；尾部 `.news-more`「更多内容将陆续发布。」；无新闻时显示「动态即将发布」`.news-empty`。首页与预览的 band 显示 `note`（缺省 `summary`），动态页正文展示同一 Markdown；预览/首页/动态页共用同一集合，Markdown 不生成独立 URL。
 
-**预览**：不依赖 CDN 的本地页 `src/preview.njk` 依次渲染 Hero、Fact strip、Node-orbit、News band、Signature；Header/Footer 由 `site-base.njk` 提供。`npm run preview` 输出 `_preview/preview.html`，正常 `npm run build` 不含它；不发布新 URL。
+其余页面级组合（合作与联系页 3 条合作、404）在各自页面复用本文 token。
+
+**预览**：不依赖 CDN 的本地页 `src/preview.njk` 依次渲染 Hero、Fact strip、Node-orbit、News band（取 Markdown 最新一条）、Signature；Header/Footer 由 `site-base.njk` 提供。`npm run preview` 输出 `_preview/preview.html`，正常 `npm run build` 不含它；不发布新 URL。
 
 ## 8. Voice & content
 
@@ -155,7 +157,7 @@
 - 四条业务：连接真实世界 / 建设实践教育体系 / 支持学生社区 / 连接产学研资源。第三条保留「TIDE Club 与学生社区」；TIDE 与 IUIN 用 GLOSSARY 的全称。
 - 管理团队：黄建华 教授 · 主任；陈子颂 教授 · 副主任。不放照片、不放电话。
 - 联系：`ciac4sai@cuhk.edu.cn`；广东省深圳市龙岗区龙翔大道 2001 号香港中文大学（深圳）教学楼 A 四层。
-- 第一条动态：2027 年 1 月 · 深圳中学 · AICC 首场对外宣讲；具体日期与主题另行公布（不写内部“待补”，不编具体日期/主题）。预览用 `site.news.first`；正式新闻的 Markdown 源在 `web/src/news/`。
+- 第一条动态：2027 年 1 月 · 深圳中学 · AICC 首场对外宣讲；具体日期与主题另行公布（不写内部“待补”，不编具体日期/主题）。首页/动态页/预览共用 `web/src/news/2027-01-aicc-first-talk.md`；首页与预览横条显示 `summary`，动态页展示正文；`site.news.first` 已移除。
 - 外链：学院官网 `https://sai.cuhk.edu.cn/zh-hans/page/80`、TIDE Club `https://tide-club.github.io/project.github.io/`、IUIN `https://sai.cuhk.edu.cn/page/212`。新窗口打开。
 - 页脚：© 2026 香港中文大学（深圳）人工智能学院产学研中心。
 - 语调：短、具体、机构口吻；不营销化、不排比堆砌。不写未经确认的合作方/日期/项目。
@@ -179,12 +181,12 @@
 
 ## 10. Implementation, build & QA
 
-- **11ty**：`web/eleventy.config.js`；新布局 `src/_includes/site-base.njk`；新组件在 `src/_includes/components/`；新样式 `assets/site.css`。首页与中心页已使用 `site-base.njk` + `site.css`；其余 3 页仍用旧版 `assets/style.css`，迁移页改用新布局与 `site.css`，两个样式表不要同页加载。
+- **11ty**：`web/eleventy.config.js`；新布局 `src/_includes/site-base.njk`；新组件在 `src/_includes/components/`；新样式 `assets/site.css`。首页、中心页与动态页已使用 `site-base.njk` + `site.css`；其余 2 页（contact/404）仍用旧版 `assets/style.css`，迁移页改用新布局与 `site.css`，两个样式表不要同页加载。
 - **构建**：`npm ci && npm run build`（`eleventy` + `scripts/subset-fonts.mjs`）；`npm run check` = HTML 校验 + 站内链接 + 字体预算 + 对比度 + 字号下限。CI 的 `build` 检查在 Dockerfile 的 Node 22 构建阶段跑这些步骤（不另改 `ci.yml`）；最终镜像仍只有 Caddy + `/srv`。
 - **字体**：`subset-fonts.mjs` 扫构建产出的 HTML 可见文本（去 script/style/标签）生成中文/拉丁子集；源字体固定 commit + SHA-256；OFL 文本随站。`check:fonts` 检查 WOFF2 头和大小预算。
 - **预览**：`npm run preview`（`PREVIEW=1`）→ `_preview/`；本地 `python3 -m http.server -d _preview 8080` 打开 `/preview.html`。正常 `npm run build` 不包含预览页。
 - **资产**：`assets/institutions/` 的 crest 38,140 B、SAI 21,281 B、lockup 72,860 B；`aicc-mark.png` 不入站。
-- **检查已通过**：`npm run check`（5 页：新首页 + 新中心页 + 旧 3 页；45 条链接；对比度 23 组；字号 66 条）与预览页 `html-validate` / `check-fonts --site _preview`；正常字体 88,580 B、预览页字体 91,344 B。页面级视觉 QA、Lighthouse、OG 由页面验收覆盖。
+- **检查已通过**：`npm run check`（5 页：新首页/中心/动态 + 旧 contact/404；46 条链接；对比度 24 组；字号 69 条）与预览页 `html-validate` / `check-fonts --site _preview`（6 页/61 条）；正常字体 88,908 B、预览页字体 89,628 B。页面级视觉 QA、Lighthouse、OG 由页面验收覆盖。
 - **部署回路**：未改 tag → GHCR → compose/digest → timer/rollback；未改 `build-image.yml`、compose、DNS/网关。站点未部署。
 - **原型分支**：`prototype/site-v1` 是 throwaway，不合并；`prototype/v1/final.html` 只作视觉来源。
 
@@ -207,4 +209,4 @@
 
 ## 12. Out of scope（v1）
 
-英文页、深色模式、CMS、搜索、分析、cookie banner、照片/视频、WebGL、客户端框架、logo 重画、品牌手册、DNS/网关与公网发布。中心页之外的新页面级组合（动态页 Markdown 列表、合作与联系页、404、每页 SEO/OG/sitemap、最终视觉 QA）不在本文范围；它们必须复用本契约，不另起视觉系统。
+英文页、深色模式、CMS、搜索、分析、cookie banner、照片/视频、WebGL、客户端框架、logo 重画、品牌手册、DNS/网关与公网发布。其余页面级组合（合作与联系页、404、每页 SEO/OG/sitemap、最终视觉 QA）不在本文范围；它们必须复用本契约，不另起视觉系统。

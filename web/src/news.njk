@@ -1,18 +1,51 @@
 ---
-layout: base.njk
-permalink: "news.html"
-title: "新闻与活动 · AICC"
-description: "香港中文大学（深圳）人工智能学院产学研中心（AICC）的新闻与活动。"
+layout: site-base.njk
+permalink: "/news.html"
+title: "动态 · 香港中文大学（深圳）人工智能学院"
+description: "中心动态、合作进展与活动信息；香港中文大学（深圳）人工智能学院产学研中心（AICC）。"
 ---
-    <h1>新闻与活动</h1>
-    <p class="lead">中心动态、合作进展与活动信息。</p>
-
-{% for item in collections.news | reverse %}
-    <article class="card">
-      <p class="meta">{{ item.data.displayDate }} · {{ item.data.category }}</p>
-      <h2>{{ item.data.title }}</h2>
+{% set pageHead = {
+  "title": site.news.label,
+  "leadLines": ["中心动态、合作进展与活动信息。"]
+} %}
+{% include "components/page-head.njk" %}
+{% set newsCollection = collections.news or [] %}
+{% if newsCollection.length %}
+{% for item in newsCollection | reverse %}
+<article class="news-post" id="news-{{ item.fileSlug }}">
+{% set newsItem = {
+  "id": "news-title-" ~ item.fileSlug,
+  "showRail": false,
+  "dateHtml": item.data.dateHtml or item.data.displayDate,
+  "location": item.data.location or item.data.category,
+  "titleHtml": item.data.titleHtml or item.data.title,
+  "note": "",
+  "href": "#news-" ~ item.fileSlug
+} %}
+{% include "components/news-band.njk" %}
+  <div class="sec news-post-body"><div class="grid">
+    <div class="body">
       <div class="news-body">{{ item.templateContent | safe }}</div>
-    </article>
+    </div>
+  </div></div>
+</article>
 {% endfor %}
-
-    <p class="meta news-more">更多内容将陆续发布。</p>
+  <div class="sec"><div class="grid">
+    <div class="body">
+      <p class="news-more">更多内容将陆续发布。</p>
+    </div>
+  </div></div>
+{% else %}
+<section class="sec news" aria-labelledby="news-label">
+  <div class="grid">
+    <div class="rule" data-reveal aria-hidden="true"></div>
+    <div class="rail" data-reveal>
+      <span class="n lat" lang="en">{{ site.news.number }}</span>
+      <span class="t" id="news-label">{{ site.news.label }}</span>
+    </div>
+    <div class="body" data-reveal>
+      <p class="news-empty">动态即将发布</p>
+    </div>
+  </div>
+</section>
+{% endif %}

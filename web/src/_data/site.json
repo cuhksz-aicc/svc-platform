@@ -67,14 +67,7 @@
   },
   "news": {
     "number": "03",
-    "label": "动态",
-    "first": {
-      "dateHtml": "<span class=\"lat\" lang=\"en\">2027</span> 年 1 月",
-      "location": "深圳中学",
-      "titleHtml": "<span class=\"lat\" lang=\"en\">AICC</span> 首场对外宣讲",
-      "note": "具体日期与主题另行公布",
-      "href": "/news.html"
-    }
+    "label": "动态"
   },
   "signature": {
     "number": "04",
