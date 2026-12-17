@@ -16,7 +16,8 @@
     "check:fonts": "node scripts/check-fonts.mjs",
     "check:contrast": "node scripts/check-contrast.mjs",
     "check:type": "node scripts/check-type.mjs",
-    "check": "npm run check:html && npm run check:links && npm run check:fonts && npm run check:contrast && npm run check:type"
+    "check:seo": "node scripts/check-seo.mjs",
+    "check": "npm run check:html && npm run check:links && npm run check:fonts && npm run check:contrast && npm run check:type && npm run check:seo"
   },
   "devDependencies": {
     "@11ty/eleventy": "^3.1.8",

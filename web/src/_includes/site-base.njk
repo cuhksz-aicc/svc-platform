@@ -6,7 +6,62 @@
   <title>{{ title }}</title>
 {% if description %}<meta name="description" content="{{ description }}">{% endif %}
 {% if robots %}<meta name="robots" content="{{ robots }}">{% endif %}
-  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/favicon.png" type="image/png" sizes="64x64">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+{% if seo != false %}
+  <link rel="canonical" href="{{ site.url }}{{ page.url }}">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="{{ site.name }}">
+  <meta property="og:title" content="{{ title }}">
+{% if description %}  <meta property="og:description" content="{{ description }}">
+{% endif %}  <meta property="og:url" content="{{ site.url }}{{ page.url }}">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:image" content="{{ site.url }}{{ site.ogImage }}">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="{{ site.ogImageAlt }}">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="{{ title }}">
+{% if description %}  <meta name="twitter:description" content="{{ description }}">
+{% endif %}  <meta name="twitter:image" content="{{ site.url }}{{ site.ogImage }}">
+  <meta name="twitter:image:alt" content="{{ site.ogImageAlt }}">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "@id": "{{ site.url }}/#organization",
+    "name": {{ site.englishName | dump | safe }},
+    "alternateName": {{ site.name | dump | safe }},
+    "description": {{ (site.hero.sublineLines[0] ~ site.hero.sublineLines[1]) | dump | safe }},
+    "url": "{{ site.url }}/",
+    "logo": "{{ site.url }}/assets/institutions/aicc-lockup.png",
+    "email": "{{ site.contact.email }}",
+    "sameAs": ["{{ site.externalLinks[0].href }}"],
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": {{ (site.contact.addressLines[0] ~ site.contact.addressLines[1]) | dump | safe }},
+      "addressLocality": "深圳市",
+      "addressRegion": "广东省",
+      "addressCountry": "CN"
+    },
+    "parentOrganization": {
+      "@type": "CollegeOrUniversity",
+      "@id": "https://sai.cuhk.edu.cn/#organization",
+      "name": {{ site.institutionEn | dump | safe }},
+      "alternateName": {{ site.institution | dump | safe }},
+      "url": "https://sai.cuhk.edu.cn/",
+      "parentOrganization": {
+        "@type": "CollegeOrUniversity",
+        "@id": "https://www.cuhk.edu.cn/#organization",
+        "name": "The Chinese University of Hong Kong, Shenzhen",
+        "alternateName": "香港中文大学（深圳）",
+        "url": "https://www.cuhk.edu.cn/"
+      }
+    }
+  }
+  </script>
+{% endif %}
   <link rel="preload" href="/assets/fonts/noto-serif-sc-500.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/assets/fonts/newsreader-var.woff2" as="font" type="font/woff2" crossorigin>
 {% if preloadItalic %}  <link rel="preload" href="/assets/fonts/newsreader-italic.woff2" as="font" type="font/woff2" crossorigin>

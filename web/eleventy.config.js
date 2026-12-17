@@ -3,11 +3,11 @@ export default function (eleventyConfig) {
     eleventyConfig.ignores.add("src/preview.njk");
   }
 
-  // 现有静态资源原样发布；robots/sitemap 暂时保持静态，票 6 再改。
+  // 静态资源原样发布；sitemap 由 src/sitemap.njk 在构建时生成。
   eleventyConfig.addPassthroughCopy("assets");
-  eleventyConfig.addPassthroughCopy("favicon.svg");
+  eleventyConfig.addPassthroughCopy("favicon.png");
+  eleventyConfig.addPassthroughCopy("apple-touch-icon.png");
   eleventyConfig.addPassthroughCopy("robots.txt");
-  eleventyConfig.addPassthroughCopy("sitemap.xml");
 
   return {
     dir: {

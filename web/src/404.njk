@@ -1,9 +1,25 @@
 ---
-layout: base.njk
+layout: site-base.njk
 permalink: "404.html"
-title: "页面不存在 · AICC"
+title: "页面不存在 · 香港中文大学（深圳）人工智能学院"
+description: "你访问的页面可能已移动或尚未发布。返回产学研中心首页继续浏览。"
 robots: noindex
+seo: false
 ---
-    <h1>页面不存在</h1>
-    <p class="lead">你访问的页面可能已移动或尚未发布。</p>
-    <p><a href="index.html">返回首页</a></p>
+{% set pageHead = {
+  "title": "页面不存在",
+  "leadLines": ["你访问的页面可能已移动或尚未发布。"]
+} %}
+{% include "components/page-head.njk" %}
+<section class="sec page-404" aria-labelledby="notfound-label">
+  <div class="grid">
+    <div class="rule" data-reveal aria-hidden="true"></div>
+    <div class="rail" data-reveal>
+      <span class="n lat" lang="en">404</span>
+      <span class="t" id="notfound-label">错误</span>
+    </div>
+    <div class="body" data-reveal>
+      <a class="back-link" href="/">返回首页<span aria-hidden="true"> →</span></a>
+    </div>
+  </div>
+</section>
