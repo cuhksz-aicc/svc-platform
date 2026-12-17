@@ -17,7 +17,7 @@
 - 站点：4 页 + 404；URL 保持 `/`、`/about.html`、`/news.html`、`/contact.html`、`/404.html`。
 - 受众与第一动作：产业伙伴 →「产业合作」→ `/contact.html`；学生 →「学生培养」→ `/about.html`；学院/学校/媒体 → 中心页与动态页。
 - 全站正文 ≤ 600 字；每页一个主张 + 3–6 个短块。
-- 新页面使用 `site-base.njk` 与 `components/`；旧版占位页保持历史样式 `assets/style.css`，迁移页用 `assets/site.css`。两个样式表不要同页加载。
+- 首页使用 `site-base.njk` + `components/` + `assets/site.css`；其余旧版占位页保持历史样式 `assets/style.css`，迁移页用 `assets/site.css`。两个样式表不要同页加载。
 - 非生产预览：`cd web && npm run preview` 生成 `_preview/preview.html`（`PREVIEW=1`，正常构建忽略 `src/preview.njk`）。
 
 ## 2. Colors
@@ -66,7 +66,7 @@
 - **字体栈**：`--serif: "Noto Serif SC","Newsreader","Songti SC","STSong",serif`；`--lat: "Newsreader",Georgia,"Times New Roman",serif`。
 - **加载**：`font-display: swap`；`site-base.njk` 预加载中文字体与 Newsreader 正体，首页/预览另预加载 Newsreader 斜体（`preloadItalic`）。运行时不请求 Google Fonts。
 - **字体来源/许可**：Google Fonts 仓库固定 commit `731277002495d04cd9790f1ae3eddd88ec55a887`；`scripts/subset-fonts.mjs` 首次构建把完整变量字体取到 `.cache/fonts/`（SHA-256 校验），再用 `subset-font` 只产出子集。OFL 文本在 `web/assets/fonts/OFL-NotoSerifSC.txt` / `OFL-Newsreader.txt`，随站发布。完整字体源不进 git、不进镜像最终层；构建环境首次需要联网。
-- **合计预算**：中文 ≤ 250KB、拉丁 ≤ 80KB、合计 ≤ 300KB；`check:fonts` 检查。预览页当前实测：中文 40,996 B、拉丁 54,368 B、合计 95,364 B。
+- **合计预算**：中文 ≤ 250KB、拉丁 ≤ 80KB、合计 ≤ 300KB；`check:fonts` 检查。当前实测：正常构建 35,140 + 45,236 = 80,376 B；预览页 38,404 + 54,368 = 92,772 B。
 
 字号 token（`site.css` 为完整列表）：
 
@@ -173,12 +173,12 @@
 
 ## 10. Implementation, build & QA
 
-- **11ty**：`web/eleventy.config.js`；新布局 `src/_includes/site-base.njk`；新组件在 `src/_includes/components/`；新样式 `assets/site.css`。现有 5 页的旧模板继续用 `assets/style.css`，迁移页改用 `site-base.njk` + `site.css`，两个样式表不要同页加载。
+- **11ty**：`web/eleventy.config.js`；新布局 `src/_includes/site-base.njk`；新组件在 `src/_includes/components/`；新样式 `assets/site.css`。首页已使用 `site-base.njk` + `site.css`；其余 4 页仍用旧版 `assets/style.css`，迁移页改用新布局与 `site.css`，两个样式表不要同页加载。
 - **构建**：`npm ci && npm run build`（`eleventy` + `scripts/subset-fonts.mjs`）；`npm run check` = HTML 校验 + 站内链接 + 字体预算 + 对比度 + 字号下限。CI 的 `build` 检查在 Dockerfile 的 Node 22 构建阶段跑这些步骤（不另改 `ci.yml`）；最终镜像仍只有 Caddy + `/srv`。
 - **字体**：`subset-fonts.mjs` 扫构建产出的 HTML 可见文本（去 script/style/标签）生成中文/拉丁子集；源字体固定 commit + SHA-256；OFL 文本随站。`check:fonts` 检查 WOFF2 头和大小预算。
 - **预览**：`npm run preview`（`PREVIEW=1`）→ `_preview/`；本地 `python3 -m http.server -d _preview 8080` 打开 `/preview.html`。正常 `npm run build` 不包含预览页。
 - **资产**：`assets/institutions/` 的 crest 38,140 B、SAI 21,281 B、lockup 72,860 B；`aicc-mark.png` 不入站。
-- **检查已通过**：`npm run check`（旧 5 页）与预览页 `html-validate` / `check-fonts --site _preview`；预览页字体 95,364 B。页面级视觉 QA、Lighthouse、OG 由页面验收覆盖。
+- **检查已通过**：`npm run check`（5 页：新首页 + 旧 4 页）与预览页 `html-validate` / `check-fonts --site _preview`；预览页字体 92,772 B。页面级视觉 QA、Lighthouse、OG 由页面验收覆盖。
 - **部署回路**：未改 tag → GHCR → compose/digest → timer/rollback；未改 `build-image.yml`、compose、DNS/网关。站点未部署。
 - **原型分支**：`prototype/site-v1` 是 throwaway，不合并；`prototype/v1/final.html` 只作视觉来源。
 

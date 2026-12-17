@@ -1,40 +1,19 @@
 ---
-layout: base.njk
+layout: site-base.njk
 permalink: "/"
-title: "AICC · 香港中文大学（深圳）人工智能学院产学研中心"
-description: "Center for Academia-Industry Innovation and Collaboration (AICC), School of Artificial Intelligence, The Chinese University of Hong Kong, Shenzhen."
+title: "产学研中心 · 香港中文大学（深圳）人工智能学院"
+description: "连接产业、社会与课堂，让真实问题成为学生的课题。"
+preloadItalic: true
 ---
-    <h1>香港中文大学（深圳）人工智能学院<br>产学研中心</h1>
-    <p class="lead">连接学术研究、产业合作与学生培养。</p>
-    <p>产学研中心（AICC）是香港中文大学（深圳）人工智能学院下设的产学研创新平台，围绕人工智能领域的技术转化、产业合作与人才培养开展工作。</p>
-
-    <div class="grid">
-      <section class="card">
-        <h2>关于中心</h2>
-        <p>了解中心的定位、方向与团队。</p>
-        <p><a href="about.html">了解更多</a></p>
-      </section>
-      <section class="card">
-        <h2>新闻与活动</h2>
-        <p>中心动态、合作进展与活动信息。</p>
-        <p><a href="news.html">查看新闻</a></p>
-      </section>
-      <section class="card">
-        <h2>合作与联系</h2>
-        <p>企业合作、项目共建与来访交流。</p>
-        <p><a href="contact.html">联系我们</a></p>
-      </section>
-    </div>
-
-    <h2>最新动态</h2>
+{% include "components/hero.njk" %}
 {% set latest = collections.news | last %}
 {% if latest %}
-    <article class="card">
-      <p class="meta">{{ latest.data.displayDate }} · {{ latest.data.category }}</p>
-      <h3>{{ latest.data.title }}</h3>
-      <p>{{ latest.data.summary }}</p>
-      <p><a href="news.html">全部新闻</a></p>
-    </article>
-{% else %}
-    <p class="meta">更多内容将陆续发布。</p>
+{% set newsItem = {
+  "dateHtml": latest.data.dateHtml or latest.data.displayDate,
+  "location": latest.data.location or latest.data.category,
+  "titleHtml": latest.data.titleHtml or latest.data.title,
+  "note": latest.data.note or latest.data.summary,
+  "href": "/news.html"
+} %}
+{% include "components/news-band.njk" %}
 {% endif %}
