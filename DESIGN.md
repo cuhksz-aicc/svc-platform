@@ -190,7 +190,7 @@
 - **预览**：`npm run preview`（`PREVIEW=1`）→ `_preview/`；本地 `python3 -m http.server -d _preview 8080` 打开 `/preview.html`。正常 `npm run build` 不包含预览页。
 - **资产**：`assets/institutions/` 的 crest 38,140 B、SAI 21,281 B、lockup 72,860 B；`aicc-mark.png` 不入站。
 - **检查已通过**：`npm run check`（5 页/53 条链接；对比度 25 组；字号 78 条 ≥12；`check:seo`：4 页 + 404、sitemap 4 URL、OG 1200×630、Organization JSON-LD）与预览页 `html-validate` / `check-fonts --site _preview`（6 页/69 条）；正常字体 88,828 B、预览页字体 89,548 B。最终视觉 QA：Lighthouse mobile 4 页 Performance 100 / Accessibility 100 / Best Practices 100 / SEO 100（12px 标签）；design owner 2026-12-17 审阅通过（Tier 1 足够、视觉/内容整体通过）。
-- **部署回路**：未改 tag → GHCR → compose/digest → timer/rollback；未改 `build-image.yml`、compose、DNS/网关。站点未部署。
+- **部署回路**（2026-12-18 新发布流程）：tag → GHCR → `release/web-image` digest → 主机 timer/rollback；`ops-infra` 的部署控制面由基础设施维护者保留。
 - **原型分支**：`prototype/site-v1` 是 throwaway，不合并；`prototype/v1/final.html` 只作视觉来源。
 
 ## 11. Do / Don't

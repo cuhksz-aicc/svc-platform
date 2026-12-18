@@ -44,16 +44,16 @@ python3 -m http.server -d _site 8080
 ## 发布
 
 1. PR → CI `build`（Docker 内的 Node 22 构建 + HTML/站内链接/字体/对比度/字号检查）通过 → merge 到 `main`。
-2. 打 tag `vX.Y.Z`，等 `build-image` 成功，记录 GHCR digest（`vX.Y.Z@sha256:...`）。
-3. 在 `ops-infra` 开 PR：把 `compose.yaml` 的 `image:` 改成新 digest，并在 `PROJECT_STATUS.md` 记录当前/上一版 digest；等 `check` 通过后合并。当前未安装 Renovate，必须手工更新。
+2. 在 `main` 的已合并提交上打 tag `vX.Y.Z`，等 `build-image` 成功，记录 GHCR digest。
+3. 把 [`release/web-image`](../release/README.md) 更新为新 digest，开 PR；等 `build` 通过后自行合并。
 4. 主机下一次 timer 自动应用（≤5 分钟）；验收 `/healthz`、`/` 的 `X-AICC-Site`、`/nope` 404。
 
 内容改动也要出镜像，因为静态文件烤在镜像里。
 
 ## 回滚
 
-1. 从 `ops-infra/PROJECT_STATUS.md` 找上一版 digest。
-2. 在 `ops-infra` 开 PR，把 `compose.yaml` 的 `image:` 改回该 digest；CI 通过后合并。不要直接 push `main`。
+1. 从 `release/web-image` 的 Git 历史找上一版 digest。
+2. 把 `release/web-image` 改回该 digest，开 PR 并合并。
 3. 等 `aicc-deploy.timer` 收敛，或由维护者手动触发；验收 `/healthz`、`/`、`/nope`。
 
 当前没有自动回退。
