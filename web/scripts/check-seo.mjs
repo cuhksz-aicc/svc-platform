@@ -5,6 +5,8 @@ const args = process.argv.slice(2);
 const siteIndex = args.indexOf("--site");
 const siteDir = path.resolve(siteIndex >= 0 && args[siteIndex + 1] ? args[siteIndex + 1] : "_site");
 const origin = "https://aicc.cuhk.edu.cn";
+const siteSource = JSON.parse(fs.readFileSync(new URL("../src/_data/site.json", import.meta.url), "utf8"));
+const primaryExternalLink = siteSource.externalLinks[0]?.href;
 const pages = [
   { file: "index.html", pathname: "/" },
   { file: "about.html", pathname: "/about.html" },
@@ -89,15 +91,16 @@ for (const page of pages) {
 
   check(ld && ld["@context"] === "https://schema.org", `${label}: Organization JSON-LD context`);
   check(ld && ld["@type"] === "Organization", `${label}: Organization JSON-LD type`);
+  // 机构名与母机构层级是品牌约束；改这些身份字段时同步 docs/content.md。
   check(ld && ld.name === "Center for Academia-Industry Innovation and Collaboration (AICC)", `${label}: Organization name`);
   check(ld && ld.alternateName === "产学研中心", `${label}: Organization alternateName`);
-  check(ld && ld.email === "ciac4sai@cuhk.edu.cn", `${label}: Organization email`);
+  check(ld && ld.email === siteSource.contact.email, `${label}: Organization email`);
   check(ld && ld.logo === `${origin}/assets/institutions/aicc-lockup.png`, `${label}: Organization logo`);
   check(ld && ld.url === `${origin}/`, `${label}: Organization url`);
-  check(ld && Array.isArray(ld.sameAs) && ld.sameAs.includes("https://sai.cuhk.edu.cn/zh-hans/page/80"), `${label}: Organization sameAs`);
+  check(ld && primaryExternalLink && Array.isArray(ld.sameAs) && ld.sameAs.includes(primaryExternalLink), `${label}: Organization sameAs`);
   check(ld && ld.address && ld.address["@type"] === "PostalAddress", `${label}: Organization address`);
   check(
-    ld && ld.address && ld.address.streetAddress === "广东省深圳市龙岗区龙翔大道 2001 号香港中文大学（深圳）教学楼 A 四层",
+    ld && ld.address && ld.address.streetAddress === siteSource.contact.addressLines.join(""),
     `${label}: Organization streetAddress`,
   );
   const parent = ld && ld.parentOrganization;

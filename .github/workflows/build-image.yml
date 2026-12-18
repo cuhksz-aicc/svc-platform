@@ -43,6 +43,7 @@ jobs:
             type=sha,prefix=sha-
 
       - name: Build and push
+        id: build
         uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7
         with:
           context: web
@@ -51,5 +52,27 @@ jobs:
           labels: ${{ steps.meta.outputs.labels }}
           provenance: true
           sbom: true
+          build-args: |
+            BUILD_VERSION=${{ github.ref_name }}
+            BUILD_REVISION=${{ github.sha }}
           cache-from: type=gha
           cache-to: type=gha,mode=max
+
+      - name: Publish release digest
+        env:
+          DIGEST: ${{ steps.build.outputs.digest }}
+          VERSION: ${{ github.ref_name }}
+        run: |
+          if [ -z "$DIGEST" ]; then
+            echo "build-push-action did not return a digest" >&2
+            exit 1
+          fi
+          {
+            echo "### Release image"
+            echo
+            echo "Version: \`$VERSION\`"
+            echo
+            echo '```'
+            echo "ghcr.io/cuhksz-aicc/svc-platform-web@$DIGEST"
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"

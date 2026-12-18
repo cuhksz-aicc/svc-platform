@@ -2,11 +2,15 @@
 
 ## 范围
 
-本仓库是 AICC 公开站点源码、内容与镜像构建。这里拥有页面内容、模板、样式、图片、字体、构建和 CI。
+本仓库是 AICC 公开站点。这里拥有页面内容和站点代码：文案、新闻、团队、联系、合作方、图片、模板、样式、构建与 CI。生产发布指针是 `release/web-image`。
 
-生产发布指针是 `release/web-image`。主机部署控制面在 `cuhksz-aicc/ops-infra`，由基础设施维护者持有；不修改那里的文件，也不连接部署 VM。
+主机部署控制面在 `cuhksz-aicc/ops-infra`，由基础设施维护者持有。不要修改 `ops-infra`、系统服务、VM 或 GitHub 组织设置。
 
-## 常用命令
+## 工作模型
+
+合并普通 PR 只更新 `main`，不会上线。发布另走一条 PR：tag 构建镜像，`release/web-image` 选定生产镜像。两条 PR 都由你合并；必需检查通过即可，不需要等基础设施维护者批准。
+
+## 命令
 
 在 `web/` 下运行：
 
@@ -16,9 +20,9 @@
 
 ## 先读
 
-- 改设计、布局、字体或组件：读 `DESIGN.md` 和 `web/assets/site.css`。
 - 改内容、团队、联系、合作方或图片：读 `docs/content.md`。
-- 发布或回滚站点：读 `release/README.md`。
+- 改设计、布局、字体或组件：读 `DESIGN.md` 和 `web/assets/site.css`。
+- 发布、验证或回滚站点：读 `release/README.md`。
 
 ## 改动流程
 
@@ -30,16 +34,16 @@
 
 ## 发布
 
-1. 在 `main` 的已合并提交上创建 `vX.Y.Z` tag。
-2. 等 `build-image` 成功，记下构建产出的 digest。
-3. 更新 `release/web-image` 为 `ghcr.io/cuhksz-aicc/svc-platform-web@sha256:<digest>`，开 PR 并合并。
+在创建 tag 或修改 `release/web-image` 前，先读 `release/README.md`。它包含完整命令、digest 获取方式、上线验证和回滚。
 
-完成标准：`release/web-image` 在 `main` 上指向本次构建的 digest；主机 timer 负责拉取和上线。
+- 创建 tag 只构建镜像，不会直接上线；生产只由 `release/web-image` 中的 digest 决定。
+- tag 必须指向 `main`；发布清单只写 digest，不写 tag 或 `latest`。
+
+完成标准：`release/web-image` 在 `main` 上指向本次构建的 digest；主机 timer 完成部署后，用 `/build.json` 的 `version` / `revision` 确认。约 10 分钟后仍看到旧版本时，通知基础设施维护者，不要连接 VM 或修改 `ops-infra`。
 
 ## 硬约束
 
 - 不提交密码、token、私钥、主机地址、内部联系人或其他内部信息。
-- 发布相关只用 digest，不把 tag 或 `latest` 写入 `release/web-image`。
 - 不在 `main` 直接 push；不绕过必需的 CI 检查。
 - 不修改 `ops-infra`、VM、系统服务或 GitHub 组织设置；这些由基础设施维护者处理。
 - 图片和品牌素材必须可公开使用；不使用未授权图片、个人隐私信息或未经确认的合作信息。

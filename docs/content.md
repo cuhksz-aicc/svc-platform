@@ -17,7 +17,7 @@
 | 新闻条目 | `web/src/news/*.md` |
 | 新设计样式 | `web/assets/site.css`、`DESIGN.md` |
 
-`site.json` 是已确认文案的共享来源；全部 5 页（含 404）已从它取内容，旧 `style.css`/旧布局已移除。设计决定先改 `DESIGN.md` / `site.css`，不要在页面里另起颜色、字号、线宽或动效。管理团队在 `site.team.items`，合作三条在 `site.cooperation.items`（另带 `number`/`label`/`title`）；新闻条目是 `web/src/news/*.md`；首页、动态页和组件预览都读同一集合，`site.news.first` 已移除。
+`site.json` 是共享文案和站点配置的主要来源，但并非全部文案都在其中：页面级 `title` / `description`、page-head 的标题和引导句，以及少数组件文案仍直接写在对应的 `.njk` 文件中。编辑前先看目标页面文件。设计决定先改 `DESIGN.md` / `site.css`，不要在页面里另起颜色、字号、线宽或动效。管理团队在 `site.team.items`，合作三条在 `site.cooperation.items`（另带 `number`/`label`/`title`）；新闻条目是 `web/src/news/*.md`；首页、动态页和组件预览都读同一集合，`site.news.first` 已移除。
 
 合作与联系页不发个人邮箱、电话或照片；中心邮箱/完整地址在 `site.contact`，三个官方外链在 `site.externalLinks`。
 
@@ -43,25 +43,19 @@ python3 -m http.server -d _site 8080
 
 ## 发布
 
-1. PR → CI `build`（Docker 内的 Node 22 构建 + HTML/站内链接/字体/对比度/字号检查）通过 → merge 到 `main`。
-2. 在 `main` 的已合并提交上打 tag `vX.Y.Z`，等 `build-image` 成功，记录 GHCR digest。
-3. 把 [`release/web-image`](../release/README.md) 更新为新 digest，开 PR；等 `build` 通过后自行合并。
-4. 主机下一次 timer 自动应用（≤5 分钟）；验收 `/healthz`、`/` 的 `X-AICC-Site`、`/nope` 404。
+完整流程（tag、digest、发布清单、验证和回滚）见 [`release/README.md`](../release/README.md)。内容改动也要出镜像，因为静态文件烤在镜像里；合并内容 PR 不会直接上线。
 
-内容改动也要出镜像，因为静态文件烤在镜像里。
+## 对外口径
 
-## 回滚
-
-1. 从 `release/web-image` 的 Git 历史找上一版 digest。
-2. 把 `release/web-image` 改回该 digest，开 PR 并合并。
-3. 等 `aicc-deploy.timer` 收敛，或由维护者手动触发；验收 `/healthz`、`/`、`/nope`。
-
-当前没有自动回退。
+- 中心全称：`Center for Academia-Industry Innovation and Collaboration (AICC)`；中文名：`产学研中心`。不要使用其他英文变体。
+- 学院：`香港中文大学（深圳）人工智能学院`；英文 `School of Artificial Intelligence`（SAI）。学校：`香港中文大学（深圳）`。
+- `TIDE Club` 是学生组织；`IUIN` 是中心下设的研究型硕士课题组，不是独立机构。
+- `深圳中学`（`Shenzhen Middle School`，`SZMS`）：未经确认不要使用「深中」。
 
 ## 规则
 
-- 机构名按 `org-internal/GLOSSARY.md`：`Center for Academia-Industry Innovation and Collaboration (AICC)` / 产学研中心。
-- 品牌素材已获授权（2026-12-13）；按 ADR-0004 的层级使用；不得使用 AICC 原图的错误英文副标题；校徽不放页脚小尺寸。
+- 品牌素材已获授权（2026-12-13）；按 `DESIGN.md` 的层级使用；不得使用 AICC 原图的错误英文副标题；校徽不放页脚小尺寸。
+- `check:seo` 对 AICC、学院、学校等品牌字段保留固定断言；如确需更改这些机构身份字段，同步检查 `web/scripts/check-seo.mjs`。
 - 设计先读 `DESIGN.md`；用 `web/assets/site.css` 的 token/组件；不引新颜色、字号、线宽或动效；`npm run preview` 可看 8 个基础组件。
 - 不放个人信息、未授权图片、内部链接、token。
 - 中文为主；英文页 P2 再补。

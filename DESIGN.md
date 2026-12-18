@@ -1,7 +1,6 @@
 # AICC 站点 v1 · DESIGN.md
 
 > **状态**：v1 设计契约（2026-12-17）。实现以本文 + `web/assets/site.css` 为准。
-> **来源**：issue #13、ADR-0004（含 2026-12-17 补充）、[站点 v1 设计 brief](https://github.com/cuhksz-aicc/org-internal/blob/main/docs/ops/site-v1-brief.md)（v2.1）、`svc-platform` 的 `prototype/site-v1` 分支 `prototype/v1/final.html`（throwaway，不合并）。
 > **代码**：`web/assets/site.css`（token + 8 个基础组件）；`web/src/_includes/site-base.njk`（新布局）；`web/src/_includes/components/`；`web/src/_data/site.json`（内容）；`web/src/preview.njk`（仅本地预览）。
 > **唯一契约**：视觉/交互决定先改本文与 `site.css`，再改页面。不要在页面里发明新颜色、字号、线宽或动效。
 
@@ -156,7 +155,7 @@
 - 英文唯一正确写法：`Center for Academia-Industry Innovation and Collaboration (AICC)`。不得使用原图副标题 `Academia-Industry Collaboration Center` 或任何变体。
 - H1：探索 AI 时代人才培养的新模式；副线：连接产业、社会与课堂，让真实问题成为学生的课题。
 - 入口一 · 产业合作：项目共建、联合研究、课程合作。入口二 · 学生培养：AI探索与实战、毕业设计、TIDE、IUIN。
-- 四条业务：连接真实世界 / 建设实践教育体系 / 支持学生社区 / 连接产学研资源。第三条保留「TIDE Club 与学生社区」；TIDE 与 IUIN 用 GLOSSARY 的全称。
+- 四条业务：连接真实世界 / 建设实践教育体系 / 支持学生社区 / 连接产学研资源。第三条保留「TIDE Club 与学生社区」；TIDE 与 IUIN 的对外写法见 `docs/content.md`。
 - 管理团队：黄建华 教授 · 主任；陈子颂 教授 · 副主任。不放照片、不放电话。
 - 联系：`ciac4sai@cuhk.edu.cn`；广东省深圳市龙岗区龙翔大道 2001 号香港中文大学（深圳）教学楼 A 四层。
 - 合作与联系页三条：项目共建、联合研究、课程合作；不放个人邮箱、学院总机、照片或未确认合作方。
