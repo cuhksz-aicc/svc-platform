@@ -20,7 +20,8 @@ AICC 站点与 API（monorepo）。P1 只有 `web/`；`api/` 在 P2。
 
 - PR：`.github/workflows/ci.yml` 构建 Docker 镜像（不推送）；镜像的 Node 22 构建阶段运行 `npm ci`、`npm run build`、`npm run check`（HTML / 站内链接 / 字体预算 / 对比度 / 字号下限 / SEO·OG·sitemap）。
 - tag `vX.Y.Z`：`.github/workflows/build-image.yml` 构建同一多阶段镜像（Node 构建 → Caddy），推 `ghcr.io/cuhksz-aicc/svc-platform-web`，带 tag 与 `sha-<short>`。
-- `ops-infra` 的 compose 以 digest 固定镜像；发版时需在 `ops-infra` 提 digest PR（当前未安装 Renovate），步骤见 `ops-infra` 的 runbook。
+- 发布 tag 必须指向 `main` 上的提交；`build-image` 在构建前验证这一点。
+- 生产指针是 [`release/web-image`](release/README.md) 中的 digest；主机侧 `ops-infra` 部署程序读取并校验它。内容或代码合并后，更新该清单并自行合并 PR，主机 timer 会完成上线。
 - `npm run build` 首次会从 Google Fonts 仓库固定 commit 下载 OFL 完整字体源到 `web/.cache/fonts/`（SHA-256 校验），只把子集输出到 `_site`；构建环境需要联网。字体许可见 `web/assets/fonts/`。
 
 ## 本地预览
